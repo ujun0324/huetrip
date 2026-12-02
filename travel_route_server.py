@@ -1065,6 +1065,8 @@ if __name__ == "__main__":
 
     # 어느 폴더에서 실행해도 이 파일이 있는 폴더의 HTML/JS/CSS 를 제공
     handler = partial(TravelRouteHandler, directory=BASE_DIR)
-    server = ThreadingHTTPServer(("127.0.0.1", port), handler)
-    print(f"Serving travel route app at http://127.0.0.1:{port}")
+    # 내 컴퓨터에서는 127.0.0.1(나만 접속), 인터넷 서버(Render 등)에서는 HOST=0.0.0.0 으로 바깥 접속 허용
+    host = os.environ.get("HOST", "127.0.0.1")
+    server = ThreadingHTTPServer((host, port), handler)
+    print(f"Serving travel route app at http://{host}:{port}")
     server.serve_forever()

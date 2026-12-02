@@ -54,6 +54,17 @@ python3 travel_route_server.py
 
 > 추천 코스용 샘플 데이터(`data/trips.json`, AI가 만든 가상 여행 100개)는 저장소에 들어 있어서 처음 실행할 때 다시 만들지 않습니다. 새로 만들려면 `python3 generate_sample_trips.py --force`.
 
+## 인터넷에 배포하기 (Render)
+
+저장소에 `render.yaml` 이 들어 있어서 [Render](https://render.com) 에서 바로 올릴 수 있습니다.
+
+1. Render 에 GitHub 계정으로 로그인 → **New → Blueprint** → 이 저장소 선택
+2. 화면에 나오는 API 키 칸에 `.env` 의 값을 그대로 붙여 넣고 **Deploy**
+3. 몇 분 뒤 `https://<서비스 이름>.onrender.com` 으로 접속
+
+> 무료 플랜은 15분 동안 접속이 없으면 잠들고, 다시 깨어나는 데 1분쯤 걸립니다. 시연 전에 한 번 열어 두세요.
+> 구글 지도 키에 웹사이트 제한(HTTP 리퍼러)을 걸어 두었다면 `https://<서비스 이름>.onrender.com/*` 도 추가해야 지도가 보입니다.
+
 ## 폴더 구조
 
 ```

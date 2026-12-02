@@ -1,0 +1,28 @@
+# Render 배포 설정 (New → Blueprint 에서 이 저장소를 고르면 아래대로 만들어진다)
+services:
+  - type: web
+    name: huetrip
+    runtime: python
+    plan: free
+    region: singapore          # 한국에서 가장 가까운 지역
+    buildCommand: echo "표준 라이브러리만 써서 설치할 패키지가 없어요"
+    startCommand: python travel_route_server.py
+    healthCheckPath: /api/config
+    envVars:
+      - key: HOST
+        value: 0.0.0.0         # 바깥에서 접속할 수 있게
+      # 아래 키들은 Render 화면에서 직접 입력 (GitHub 에는 올라가지 않음)
+      - key: GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: KAKAO_REST_API_KEY
+        sync: false
+      - key: NAVER_CLIENT_ID
+        sync: false
+      - key: NAVER_CLIENT_SECRET
+        sync: false
+      - key: NAVER_MAPS_KEY_ID
+        sync: false
+      - key: NAVER_MAPS_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
