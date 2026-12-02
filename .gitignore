@@ -1,0 +1,20 @@
+# API 키 (절대 올리지 않기)
+.env
+.env.*
+!.env.example
+
+# 백업 폴더 — 예전 코드에 키가 그대로 적혀 있어서 올리면 안 됨
+backup_*/
+
+# 로그인 사용자 정보·세션 (비밀번호 해시 포함)
+data/users.json
+data/sessions*.json
+
+# 영상 작업 중간 파일
+_video_work/
+
+# 파이썬·맥 자동 생성 파일
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/

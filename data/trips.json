@@ -1,0 +1,3565 @@
+{
+  "updatedAt": "2026-12-02T00:02:53+09:00",
+  "sampleVersion": 2,
+  "trips": [
+    {
+      "id": "sample-001",
+      "source": "ai-sample",
+      "region": "뉴욕",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "베슬",
+          "lat": 40.7538073,
+          "lng": -74.0021537,
+          "addr": "20 Hudson Yards, New York, NY 10001 미국",
+          "area": "Manhattan",
+          "country": "us"
+        },
+        {
+          "name": "하이라인",
+          "lat": 40.747992499999995,
+          "lng": -74.0047649,
+          "addr": "미국 10011 뉴욕주 뉴욕",
+          "area": "맨해튼",
+          "country": "us"
+        },
+        {
+          "name": "그리니치 빌리지",
+          "lat": 40.7335719,
+          "lng": -74.0027418,
+          "addr": "미국 뉴욕주 뉴욕 그리니치 빌리지",
+          "area": "맨해튼",
+          "country": "us"
+        },
+        {
+          "name": "첼시 마켓",
+          "lat": 40.7424396,
+          "lng": -74.0061439,
+          "addr": "75 9th Ave, New York, NY 10011 미국",
+          "area": "Manhattan",
+          "country": "us"
+        }
+      ]
+    },
+    {
+      "id": "sample-002",
+      "source": "ai-sample",
+      "region": "파리",
+      "overseas": true,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "마레 지구",
+          "lat": 48.861232699999995,
+          "lng": 2.3581892,
+          "addr": "프랑스 파리 르 마헤",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "퐁피두 센터",
+          "lat": 48.860642,
+          "lng": 2.352245,
+          "addr": "Place Georges-Pompidou, 75004 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "루브르 박물관",
+          "lat": 48.8606111,
+          "lng": 2.337644,
+          "addr": "프랑스 75001 파리",
+          "area": "",
+          "country": "fr"
+        }
+      ]
+    },
+    {
+      "id": "sample-003",
+      "source": "ai-sample",
+      "region": "서울",
+      "overseas": false,
+      "theme": "맛집 탐방",
+      "places": [
+        {
+          "name": "창덕궁",
+          "lat": 37.5826041,
+          "lng": 126.9919376,
+          "addr": "서울특별시 종로구 율곡로 99",
+          "country": "kr"
+        },
+        {
+          "name": "북촌 한옥마을",
+          "lat": 37.581354,
+          "lng": 126.9850839,
+          "addr": "서울특별시 종로구 계동길 37",
+          "country": "kr"
+        },
+        {
+          "name": "회현동주민센터",
+          "lat": 37.5572864,
+          "lng": 126.9793215,
+          "addr": "서울특별시 중구 퇴계로8길 46",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-004",
+      "source": "ai-sample",
+      "region": "파리",
+      "overseas": true,
+      "theme": "미술관·박물관",
+      "places": [
+        {
+          "name": "오르세 미술관",
+          "lat": 48.859961399999996,
+          "lng": 2.3265614,
+          "addr": "Esplanade Valéry Giscard d'Estaing, 75007 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "사크레쾨르 대성당",
+          "lat": 48.886704599999995,
+          "lng": 2.3431043,
+          "addr": "35 Rue du Chevalier de la Barre, 75018 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "몽마르트르 테르트르 광장",
+          "lat": 48.886572799999996,
+          "lng": 2.3408278,
+          "addr": "Pl. du Tertre, 75018 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        }
+      ]
+    },
+    {
+      "id": "sample-005",
+      "source": "ai-sample",
+      "region": "다낭",
+      "overseas": true,
+      "theme": "맛집 탐방",
+      "places": [
+        {
+          "name": "오행산",
+          "lat": 16.0037104,
+          "lng": 108.2631605,
+          "addr": "81 Huyền Trân Công Chúa, Hoà Hải, Ngũ Hành Sơn, Đà Nẵng 550000 베트남",
+          "area": "",
+          "country": "vn"
+        },
+        {
+          "name": "논느억 해변",
+          "lat": 15.995533499999999,
+          "lng": 108.2738648,
+          "addr": "Non Nuoc Beach, Ngu Hanh Son, Da Nang 550000 베트남",
+          "area": "Ngu Hanh Son",
+          "country": "vn"
+        }
+      ]
+    },
+    {
+      "id": "sample-006",
+      "source": "ai-sample",
+      "region": "방콕",
+      "overseas": true,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "짓페어 야시장",
+          "lat": 13.76792,
+          "lng": 100.5711979,
+          "addr": "129 Thanon Ratchadaphisek, Khwaeng Din Daeng, Khet Din Daeng, Krung Thep Maha Nakhon 10400 태국",
+          "area": "Khet Din Daeng",
+          "country": "th"
+        },
+        {
+          "name": "짜뚜짝 주말시장",
+          "lat": 13.799781,
+          "lng": 100.55042449999999,
+          "addr": "587, 10 Kamphaeng Phet 2 Rd, Khwaeng Chatuchak, Khet Chatuchak, Krung Thep Maha Nakhon 10900 태국",
+          "area": "Khet Chatuchak",
+          "country": "th"
+        }
+      ]
+    },
+    {
+      "id": "sample-007",
+      "source": "ai-sample",
+      "region": "서울",
+      "overseas": false,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "서울숲",
+          "lat": 37.5419644,
+          "lng": 127.0385663,
+          "addr": "서울특별시 성동구 뚝섬로 273",
+          "country": "kr"
+        },
+        {
+          "name": "뚝섬한강공원",
+          "lat": 37.5294517,
+          "lng": 127.0706769,
+          "addr": "서울특별시 광진구 자양동 704-1",
+          "country": "kr"
+        },
+        {
+          "name": "카페서울숲 언더스탠드에비뉴점",
+          "lat": 37.5436228,
+          "lng": 127.0435859,
+          "addr": "서울특별시 성동구 왕십리로 63 1층",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-008",
+      "source": "ai-sample",
+      "region": "뉴욕",
+      "overseas": true,
+      "theme": "쇼핑",
+      "places": [
+        {
+          "name": "자유의 여신상 페리",
+          "lat": 40.7019423,
+          "lng": -74.0165238,
+          "addr": "1 Battery Park Underpass, New York, NY 10004 미국",
+          "area": "Manhattan",
+          "country": "us"
+        },
+        {
+          "name": "월스트리트",
+          "lat": 40.7060675,
+          "lng": -74.0089046,
+          "addr": "Wall St, New York, NY, 미국",
+          "area": "Manhattan",
+          "country": "us"
+        },
+        {
+          "name": "덤보",
+          "lat": 40.7033164,
+          "lng": -73.9881451,
+          "addr": "미국 11201 뉴욕주 브루클린 덤보",
+          "area": "브루클린",
+          "country": "us"
+        },
+        {
+          "name": "9/11 메모리얼",
+          "lat": 40.7115776,
+          "lng": -74.0133362,
+          "addr": "180 Greenwich St, New York, NY 10007 미국",
+          "area": "Manhattan",
+          "country": "us"
+        }
+      ]
+    },
+    {
+      "id": "sample-009",
+      "source": "ai-sample",
+      "region": "오사카",
+      "overseas": true,
+      "theme": "데이트",
+      "places": [
+        {
+          "name": "나카노시마 공원",
+          "lat": 34.692835699999996,
+          "lng": 135.50712289999998,
+          "addr": "1 Chome-1 Nakanoshima, Kita Ward, Osaka, 530-0005 일본",
+          "area": "Kita Ward",
+          "country": "jp"
+        },
+        {
+          "name": "우메다 스카이 빌딩",
+          "lat": 34.7052872,
+          "lng": 135.4896527,
+          "addr": "1-chōme-1-88 Ōyodonaka, Kita Ward, Osaka, 531-6023 일본",
+          "area": "Kita Ward",
+          "country": "jp"
+        },
+        {
+          "name": "오사카성",
+          "lat": 34.6872571,
+          "lng": 135.5258546,
+          "addr": "1-1 Ōsakajō, Chuo Ward, Osaka, 540-0002 일본",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "덴진바시스지 상점가",
+          "lat": 34.7025467,
+          "lng": 135.51145409999998,
+          "addr": "三丁目, 2-chōme-3 Tenjinbashi, Kita Ward, Osaka, 530-0041 일본",
+          "area": "Kita Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-010",
+      "source": "ai-sample",
+      "region": "서울",
+      "overseas": false,
+      "theme": "미술관·박물관",
+      "places": [
+        {
+          "name": "창덕궁",
+          "lat": 37.5826041,
+          "lng": 126.9919376,
+          "addr": "서울특별시 종로구 율곡로 99",
+          "country": "kr"
+        },
+        {
+          "name": "N서울타워",
+          "lat": 37.5512168,
+          "lng": 126.9882475,
+          "addr": "서울특별시 용산구 남산공원길 105",
+          "country": "kr"
+        },
+        {
+          "name": "광장시장",
+          "lat": 37.5701661,
+          "lng": 126.9990691,
+          "addr": "서울특별시 종로구 창경궁로 88",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-011",
+      "source": "ai-sample",
+      "region": "로마",
+      "overseas": true,
+      "theme": "쇼핑",
+      "places": [
+        {
+          "name": "산탄젤로 성",
+          "lat": 41.9030632,
+          "lng": 12.466275999999999,
+          "addr": "Lungotevere Castello, 50, 00193 Roma RM, 이탈리아",
+          "area": "",
+          "country": "it"
+        },
+        {
+          "name": "트라스테베레",
+          "lat": 41.8848294,
+          "lng": 12.4704017,
+          "addr": "Trastevere, Rome, Metropolitan City of Rome Capital, 이탈리아",
+          "area": "",
+          "country": "it"
+        }
+      ]
+    },
+    {
+      "id": "sample-012",
+      "source": "ai-sample",
+      "region": "도쿄",
+      "overseas": true,
+      "theme": "데이트",
+      "places": [
+        {
+          "name": "긴자",
+          "lat": 35.671222799999995,
+          "lng": 139.7664859,
+          "addr": "일본 〒104-0061 도쿄도 주오구 긴자",
+          "area": "긴자",
+          "country": "jp"
+        },
+        {
+          "name": "황궁 히가시교엔",
+          "lat": 35.6867824,
+          "lng": 139.75714449999998,
+          "addr": "1-1 Chiyoda, Chiyoda City, Tokyo 100-8111 일본",
+          "area": "1",
+          "country": "jp"
+        },
+        {
+          "name": "도쿄역",
+          "lat": 35.681299599999996,
+          "lng": 139.76706579999998,
+          "addr": "일본 〒100-0005 도쿄도 지요다구 마루노우치 1 조메−9",
+          "area": "1 조메",
+          "country": "jp"
+        },
+        {
+          "name": "히비야 공원",
+          "lat": 35.6736115,
+          "lng": 139.75587690000003,
+          "addr": "1-6 Hibiyakōen, Chiyoda City, Tokyo 100-0012 일본",
+          "area": "1",
+          "country": "jp"
+        },
+        {
+          "name": "쓰키지 장외시장",
+          "lat": 35.6647703,
+          "lng": 139.7702515,
+          "addr": "일본 〒104-0045 Tokyo, Chuo City, Tsukiji, 4-chōme−16 および６丁目一部",
+          "area": "16",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-013",
+      "source": "ai-sample",
+      "region": "도쿄",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "아메요코 시장",
+          "lat": 35.710068199999995,
+          "lng": 139.7746009,
+          "addr": "6-chōme-10-7 Ueno, Taito City, Tokyo 110-0005 일본",
+          "area": "10",
+          "country": "jp"
+        },
+        {
+          "name": "우에노 공원",
+          "lat": 35.7147557,
+          "lng": 139.7734312,
+          "addr": "일본 〒110-0007 도쿄도 다이토구 우에노코엔 4",
+          "area": "우에노코엔",
+          "country": "jp"
+        },
+        {
+          "name": "센소지",
+          "lat": 35.7147651,
+          "lng": 139.7966553,
+          "addr": "2-chōme-3-1 Asakusa, Taito City, Tokyo 111-0032 일본",
+          "area": "3",
+          "country": "jp"
+        },
+        {
+          "name": "도쿄 스카이트리",
+          "lat": 35.7100627,
+          "lng": 139.81070040000003,
+          "addr": "1-chōme-1-2 Oshiage, Sumida City, Tokyo 131-0045 일본",
+          "area": "1",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-014",
+      "source": "ai-sample",
+      "region": "부산",
+      "overseas": false,
+      "theme": "미술관·박물관",
+      "places": [
+        {
+          "name": "부산자갈치시장",
+          "lat": 35.0967247,
+          "lng": 129.0311102,
+          "addr": "부산광역시 중구 자갈치해안로 52 자갈치시장",
+          "country": "kr"
+        },
+        {
+          "name": "감천문화마을",
+          "lat": 35.0986415,
+          "lng": 129.0104393,
+          "addr": "부산광역시 사하구 감내2로 203 감천문화마을안내센터",
+          "country": "kr"
+        },
+        {
+          "name": "흰여울문화마을",
+          "lat": 35.0798603,
+          "lng": 129.0434588,
+          "addr": "부산광역시 영도구 영선동4가 605-3",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-015",
+      "source": "ai-sample",
+      "region": "파리",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "사크레쾨르 대성당",
+          "lat": 48.886704599999995,
+          "lng": 2.3431043,
+          "addr": "35 Rue du Chevalier de la Barre, 75018 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "물랭 루주",
+          "lat": 48.8841232,
+          "lng": 2.3322518999999997,
+          "addr": "82 Bd de Clichy, 75018 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "몽마르트르 테르트르 광장",
+          "lat": 48.886572799999996,
+          "lng": 2.3408278,
+          "addr": "Pl. du Tertre, 75018 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "오르세 미술관",
+          "lat": 48.859961399999996,
+          "lng": 2.3265614,
+          "addr": "Esplanade Valéry Giscard d'Estaing, 75007 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        }
+      ]
+    },
+    {
+      "id": "sample-016",
+      "source": "ai-sample",
+      "region": "도쿄",
+      "overseas": true,
+      "theme": "맛집 탐방",
+      "places": [
+        {
+          "name": "메이지 신궁",
+          "lat": 35.6763976,
+          "lng": 139.6993259,
+          "addr": "1-1 Yoyogikamizonochō, Shibuya, Tokyo 151-8557 일본",
+          "area": "1",
+          "country": "jp"
+        },
+        {
+          "name": "시부야 스크램블 교차로",
+          "lat": 35.659482,
+          "lng": 139.7005596,
+          "addr": "일본 〒150-0042 도쿄도 시부야구 우다가와초 21",
+          "area": "21",
+          "country": "jp"
+        },
+        {
+          "name": "요요기 공원",
+          "lat": 35.6700649,
+          "lng": 139.6949656,
+          "addr": "2-1 Yoyogikamizonochō, Shibuya, Tokyo 151-0052 일본",
+          "area": "2",
+          "country": "jp"
+        },
+        {
+          "name": "다케시타 거리",
+          "lat": 35.6710335,
+          "lng": 139.7051821,
+          "addr": "Takeshita St, 1-chōme Jingūmae, Shibuya, Tokyo 150-0001 일본",
+          "area": "1-chōme",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-017",
+      "source": "ai-sample",
+      "region": "후쿠오카",
+      "overseas": true,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "캐널시티 하카타",
+          "lat": 33.5896305,
+          "lng": 130.41094780000003,
+          "addr": "1-chōme-2-2 Sumiyoshi, Hakata Ward, Fukuoka, 812-0018 일본",
+          "area": "Hakata Ward",
+          "country": "jp"
+        },
+        {
+          "name": "후쿠오카 타워",
+          "lat": 33.5932846,
+          "lng": 130.35151,
+          "addr": "2-chōme-3-26 Momochihama, Sawara Ward, Fukuoka, 814-0001 일본",
+          "area": "Sawara Ward",
+          "country": "jp"
+        },
+        {
+          "name": "텐진 지하상가",
+          "lat": 33.5913757,
+          "lng": 130.3988893,
+          "addr": "일본 〒810-0001 Fukuoka, Chuo Ward, Tenjin, 2-chōme−1, 地下1・2・3号",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "구시다 신사",
+          "lat": 33.5929546,
+          "lng": 130.41045889999998,
+          "addr": "1-41 Kamikawabatamachi, Hakata Ward, Fukuoka, 812-0026 일본",
+          "area": "Hakata Ward",
+          "country": "jp"
+        },
+        {
+          "name": "오호리 공원",
+          "lat": 33.586206499999996,
+          "lng": 130.3764646,
+          "addr": "일본 〒810-0051 Fukuoka, Chuo Ward, Ōhorikōen, 1 公園管理事務所",
+          "area": "Chuo Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-018",
+      "source": "ai-sample",
+      "region": "도쿄",
+      "overseas": true,
+      "theme": "미술관·박물관",
+      "places": [
+        {
+          "name": "가부키초",
+          "lat": 35.6960834,
+          "lng": 139.7026251,
+          "addr": "일본 〒160-0021 도쿄도 신주쿠구 가부키초",
+          "area": "가부키초",
+          "country": "jp"
+        },
+        {
+          "name": "도쿄도청 전망대",
+          "lat": 35.6894807,
+          "lng": 139.6916863,
+          "addr": "2-chōme-8-1 Nishishinjuku, Shinjuku City, Tokyo 163-8001 일본",
+          "area": "8",
+          "country": "jp"
+        },
+        {
+          "name": "오모이데 요코초",
+          "lat": 35.692703699999996,
+          "lng": 139.6995778,
+          "addr": "1-chōme-2-2 Nishishinjuku, Shinjuku City, Tokyo 160-0023 일본",
+          "area": "2",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-019",
+      "source": "ai-sample",
+      "region": "홍콩",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "스타페리 선착장",
+          "lat": 22.293763,
+          "lng": 114.168748,
+          "addr": "홍콩 가우룽 침사추이",
+          "area": "",
+          "country": "hk"
+        },
+        {
+          "name": "침사추이 스타의 거리",
+          "lat": 22.2959261,
+          "lng": 114.1768374,
+          "addr": "Ave of Stars, 홍콩",
+          "area": "",
+          "country": "hk"
+        },
+        {
+          "name": "레이디스 마켓",
+          "lat": 22.317608999999997,
+          "lng": 114.1709284,
+          "addr": "Tung Choi St, Mong Kok, Kowloon, 홍콩",
+          "area": "",
+          "country": "hk"
+        },
+        {
+          "name": "템플 스트리트 야시장",
+          "lat": 22.3065185,
+          "lng": 114.1699805,
+          "addr": "Temple St, Jordan, Kowloon, 홍콩",
+          "area": "",
+          "country": "hk"
+        }
+      ]
+    },
+    {
+      "id": "sample-020",
+      "source": "ai-sample",
+      "region": "다낭",
+      "overseas": true,
+      "theme": "쇼핑",
+      "places": [
+        {
+          "name": "논느억 해변",
+          "lat": 15.995533499999999,
+          "lng": 108.2738648,
+          "addr": "Non Nuoc Beach, Ngu Hanh Son, Da Nang 550000 베트남",
+          "area": "Ngu Hanh Son",
+          "country": "vn"
+        },
+        {
+          "name": "오행산",
+          "lat": 16.0037104,
+          "lng": 108.2631605,
+          "addr": "81 Huyền Trân Công Chúa, Hoà Hải, Ngũ Hành Sơn, Đà Nẵng 550000 베트남",
+          "area": "",
+          "country": "vn"
+        }
+      ]
+    },
+    {
+      "id": "sample-021",
+      "source": "ai-sample",
+      "region": "도쿄",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "도쿄역",
+          "lat": 35.681299599999996,
+          "lng": 139.76706579999998,
+          "addr": "일본 〒100-0005 도쿄도 지요다구 마루노우치 1 조메−9",
+          "area": "1 조메",
+          "country": "jp"
+        },
+        {
+          "name": "쓰키지 장외시장",
+          "lat": 35.6647703,
+          "lng": 139.7702515,
+          "addr": "일본 〒104-0045 Tokyo, Chuo City, Tsukiji, 4-chōme−16 および６丁目一部",
+          "area": "16",
+          "country": "jp"
+        },
+        {
+          "name": "긴자",
+          "lat": 35.671222799999995,
+          "lng": 139.7664859,
+          "addr": "일본 〒104-0061 도쿄도 주오구 긴자",
+          "area": "긴자",
+          "country": "jp"
+        },
+        {
+          "name": "히비야 공원",
+          "lat": 35.6736115,
+          "lng": 139.75587690000003,
+          "addr": "1-6 Hibiyakōen, Chiyoda City, Tokyo 100-0012 일본",
+          "area": "1",
+          "country": "jp"
+        },
+        {
+          "name": "황궁 히가시교엔",
+          "lat": 35.6867824,
+          "lng": 139.75714449999998,
+          "addr": "1-1 Chiyoda, Chiyoda City, Tokyo 100-8111 일본",
+          "area": "1",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-022",
+      "source": "ai-sample",
+      "region": "런던",
+      "overseas": true,
+      "theme": "쇼핑",
+      "places": [
+        {
+          "name": "코번트 가든",
+          "lat": 51.5116571,
+          "lng": -0.12404359999999999,
+          "addr": "영국 런던 코번트 가든",
+          "area": "코번트 가든",
+          "country": "gb"
+        },
+        {
+          "name": "대영박물관",
+          "lat": 51.5194133,
+          "lng": -0.1269566,
+          "addr": "Great Russell St, London WC1B 3DG 영국",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "리버티 백화점",
+          "lat": 51.513871699999996,
+          "lng": -0.1400263,
+          "addr": "Regent St., Carnaby, London W1B 5AH 영국",
+          "area": "",
+          "country": "gb"
+        }
+      ]
+    },
+    {
+      "id": "sample-023",
+      "source": "ai-sample",
+      "region": "바르셀로나",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "구엘 공원",
+          "lat": 41.4144948,
+          "lng": 2.1526945,
+          "addr": "스페인 08024 바르셀로나 Gràcia",
+          "area": "Gràcia",
+          "country": "es"
+        },
+        {
+          "name": "스페인 광장",
+          "lat": 41.3750289,
+          "lng": 2.1491173,
+          "addr": "Plaça d'Espanya, Sants-Montjuïc, 08004 Barcelona, 스페인",
+          "area": "Sants-Montjuïc",
+          "country": "es"
+        },
+        {
+          "name": "몬주익 성",
+          "lat": 41.362959,
+          "lng": 2.1650636,
+          "addr": "Ctra. de Montjuïc, 66, Sants-Montjuïc, 08038 Barcelona, 스페인",
+          "area": "Sants-Montjuïc",
+          "country": "es"
+        }
+      ]
+    },
+    {
+      "id": "sample-024",
+      "source": "ai-sample",
+      "region": "도쿄",
+      "overseas": true,
+      "theme": "가족 여행",
+      "places": [
+        {
+          "name": "다케시타 거리",
+          "lat": 35.6710335,
+          "lng": 139.7051821,
+          "addr": "Takeshita St, 1-chōme Jingūmae, Shibuya, Tokyo 150-0001 일본",
+          "area": "1-chōme",
+          "country": "jp"
+        },
+        {
+          "name": "메이지 신궁",
+          "lat": 35.6763976,
+          "lng": 139.6993259,
+          "addr": "1-1 Yoyogikamizonochō, Shibuya, Tokyo 151-8557 일본",
+          "area": "1",
+          "country": "jp"
+        },
+        {
+          "name": "요요기 공원",
+          "lat": 35.6700649,
+          "lng": 139.6949656,
+          "addr": "2-1 Yoyogikamizonochō, Shibuya, Tokyo 151-0052 일본",
+          "area": "2",
+          "country": "jp"
+        },
+        {
+          "name": "시부야 스크램블 교차로",
+          "lat": 35.659482,
+          "lng": 139.7005596,
+          "addr": "일본 〒150-0042 도쿄도 시부야구 우다가와초 21",
+          "area": "21",
+          "country": "jp"
+        },
+        {
+          "name": "시부야 스카이",
+          "lat": 35.6586719,
+          "lng": 139.7019848,
+          "addr": "일본 〒150-6145 Tokyo, Shibuya, 2-chōme−24−１２ スクランブルスクエア 14階・45階 46階・屋上",
+          "area": "24",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-025",
+      "source": "ai-sample",
+      "region": "파리",
+      "overseas": true,
+      "theme": "데이트",
+      "places": [
+        {
+          "name": "사크레쾨르 대성당",
+          "lat": 48.886704599999995,
+          "lng": 2.3431043,
+          "addr": "35 Rue du Chevalier de la Barre, 75018 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "물랭 루주",
+          "lat": 48.8841232,
+          "lng": 2.3322518999999997,
+          "addr": "82 Bd de Clichy, 75018 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "몽마르트르 테르트르 광장",
+          "lat": 48.886572799999996,
+          "lng": 2.3408278,
+          "addr": "Pl. du Tertre, 75018 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        }
+      ]
+    },
+    {
+      "id": "sample-026",
+      "source": "ai-sample",
+      "region": "다낭",
+      "overseas": true,
+      "theme": "맛집 탐방",
+      "places": [
+        {
+          "name": "논느억 해변",
+          "lat": 15.995533499999999,
+          "lng": 108.2738648,
+          "addr": "Non Nuoc Beach, Ngu Hanh Son, Da Nang 550000 베트남",
+          "area": "Ngu Hanh Son",
+          "country": "vn"
+        },
+        {
+          "name": "오행산",
+          "lat": 16.0037104,
+          "lng": 108.2631605,
+          "addr": "81 Huyền Trân Công Chúa, Hoà Hải, Ngũ Hành Sơn, Đà Nẵng 550000 베트남",
+          "area": "",
+          "country": "vn"
+        }
+      ]
+    },
+    {
+      "id": "sample-027",
+      "source": "ai-sample",
+      "region": "런던",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "세인트 폴 대성당",
+          "lat": 51.5138453,
+          "lng": -0.0983506,
+          "addr": "St. Paul's Churchyard, London EC4M 8AD 영국",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "버로우 마켓",
+          "lat": 51.505582600000004,
+          "lng": -0.09048080000000001,
+          "addr": "영국 SE1 9AH 런던",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "테이트 모던",
+          "lat": 51.507595300000006,
+          "lng": -0.0993564,
+          "addr": "Bankside, London SE1 9TG 영국",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "런던탑",
+          "lat": 51.508112399999995,
+          "lng": -0.0759493,
+          "addr": "영국 EC3N 4AB 런던",
+          "area": "",
+          "country": "gb"
+        }
+      ]
+    },
+    {
+      "id": "sample-028",
+      "source": "ai-sample",
+      "region": "서울",
+      "overseas": false,
+      "theme": "쇼핑",
+      "places": [
+        {
+          "name": "북촌 한옥마을",
+          "lat": 37.581354,
+          "lng": 126.9850839,
+          "addr": "서울특별시 종로구 계동길 37",
+          "country": "kr"
+        },
+        {
+          "name": "창덕궁",
+          "lat": 37.5826041,
+          "lng": 126.9919376,
+          "addr": "서울특별시 종로구 율곡로 99",
+          "country": "kr"
+        },
+        {
+          "name": "종로1.2.3.4가동주민센터",
+          "lat": 37.574461,
+          "lng": 126.9902618,
+          "addr": "서울특별시 종로구 삼일대로30길 47",
+          "country": "kr"
+        },
+        {
+          "name": "광장시장",
+          "lat": 37.5701661,
+          "lng": 126.9990691,
+          "addr": "서울특별시 종로구 창경궁로 88",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-029",
+      "source": "ai-sample",
+      "region": "오사카",
+      "overseas": true,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "우메다 스카이 빌딩",
+          "lat": 34.7052872,
+          "lng": 135.4896527,
+          "addr": "1-chōme-1-88 Ōyodonaka, Kita Ward, Osaka, 531-6023 일본",
+          "area": "Kita Ward",
+          "country": "jp"
+        },
+        {
+          "name": "오사카성",
+          "lat": 34.6872571,
+          "lng": 135.5258546,
+          "addr": "1-1 Ōsakajō, Chuo Ward, Osaka, 540-0002 일본",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "나카노시마 공원",
+          "lat": 34.692835699999996,
+          "lng": 135.50712289999998,
+          "addr": "1 Chome-1 Nakanoshima, Kita Ward, Osaka, 530-0005 일본",
+          "area": "Kita Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-030",
+      "source": "ai-sample",
+      "region": "부산",
+      "overseas": false,
+      "theme": "쇼핑",
+      "places": [
+        {
+          "name": "감천문화마을",
+          "lat": 35.0986415,
+          "lng": 129.0104393,
+          "addr": "부산광역시 사하구 감내2로 203 감천문화마을안내센터",
+          "country": "kr"
+        },
+        {
+          "name": "메가MGC커피 부산BIFF광장점",
+          "lat": 35.0980649,
+          "lng": 129.0286426,
+          "addr": "부산광역시 중구 구덕로 66 지상1층",
+          "country": "kr"
+        },
+        {
+          "name": "부산자갈치시장",
+          "lat": 35.0967247,
+          "lng": 129.0311102,
+          "addr": "부산광역시 중구 자갈치해안로 52 자갈치시장",
+          "country": "kr"
+        },
+        {
+          "name": "흰여울문화마을",
+          "lat": 35.0798603,
+          "lng": 129.0434588,
+          "addr": "부산광역시 영도구 영선동4가 605-3",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-031",
+      "source": "ai-sample",
+      "region": "교토",
+      "overseas": true,
+      "theme": "가족 여행",
+      "places": [
+        {
+          "name": "니넨자카",
+          "lat": 34.9983989,
+          "lng": 135.7808431,
+          "addr": "Higashiyama Ward, Masuyacho, ２丁目-363-12 清水 東山区 京都市 京都府 605-0826 일본",
+          "area": "東山区",
+          "country": "jp"
+        },
+        {
+          "name": "기요미즈데라",
+          "lat": 34.9946662,
+          "lng": 135.784661,
+          "addr": "1-chōme-294 Kiyomizu, Higashiyama Ward, Kyoto, 605-0862 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        },
+        {
+          "name": "야사카 신사",
+          "lat": 35.0036559,
+          "lng": 135.7785534,
+          "addr": "625 Gionmachi Kitagawa, Higashiyama Ward, Kyoto, 605-0073 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        },
+        {
+          "name": "철학의 길",
+          "lat": 35.0266194,
+          "lng": 135.795457,
+          "addr": "일본 〒606-8426 교토부 교토시 사쿄구 시시가타니 데라노마에초",
+          "area": "사쿄구",
+          "country": "jp"
+        },
+        {
+          "name": "기온",
+          "lat": 35.003781599999996,
+          "lng": 135.777245,
+          "addr": "Gion, Higashiyama Ward, Kyoto, 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-032",
+      "source": "ai-sample",
+      "region": "뉴욕",
+      "overseas": true,
+      "theme": "가족 여행",
+      "places": [
+        {
+          "name": "엠파이어 스테이트 빌딩",
+          "lat": 40.7484405,
+          "lng": -73.98566439999999,
+          "addr": "20 W 34th St., New York, NY 10001 미국",
+          "area": "Manhattan",
+          "country": "us"
+        },
+        {
+          "name": "그랜드 센트럴 터미널",
+          "lat": 40.7533582,
+          "lng": -73.9768041,
+          "addr": "89 E 42nd St, New York, NY 10017 미국",
+          "area": "Manhattan",
+          "country": "us"
+        },
+        {
+          "name": "타임스 스퀘어",
+          "lat": 40.7579747,
+          "lng": -73.9855426,
+          "addr": "미국 10036 뉴욕주 맨해튼",
+          "area": "맨해튼",
+          "country": "us"
+        }
+      ]
+    },
+    {
+      "id": "sample-033",
+      "source": "ai-sample",
+      "region": "서울",
+      "overseas": false,
+      "theme": "데이트",
+      "places": [
+        {
+          "name": "서울숲",
+          "lat": 37.5419644,
+          "lng": 127.0385663,
+          "addr": "서울특별시 성동구 뚝섬로 273",
+          "country": "kr"
+        },
+        {
+          "name": "카페서울숲 언더스탠드에비뉴점",
+          "lat": 37.5436228,
+          "lng": 127.0435859,
+          "addr": "서울특별시 성동구 왕십리로 63 1층",
+          "country": "kr"
+        },
+        {
+          "name": "성수동카페거리",
+          "lat": 37.5420511,
+          "lng": 127.0562509,
+          "addr": "서울특별시 성동구 성수이로 101-3 시범노점",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-034",
+      "source": "ai-sample",
+      "region": "후쿠오카",
+      "overseas": true,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "오호리 공원",
+          "lat": 33.586206499999996,
+          "lng": 130.3764646,
+          "addr": "일본 〒810-0051 Fukuoka, Chuo Ward, Ōhorikōen, 1 公園管理事務所",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "캐널시티 하카타",
+          "lat": 33.5896305,
+          "lng": 130.41094780000003,
+          "addr": "1-chōme-2-2 Sumiyoshi, Hakata Ward, Fukuoka, 812-0018 일본",
+          "area": "Hakata Ward",
+          "country": "jp"
+        },
+        {
+          "name": "텐진 지하상가",
+          "lat": 33.5913757,
+          "lng": 130.3988893,
+          "addr": "일본 〒810-0001 Fukuoka, Chuo Ward, Tenjin, 2-chōme−1, 地下1・2・3号",
+          "area": "Chuo Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-035",
+      "source": "ai-sample",
+      "region": "다낭",
+      "overseas": true,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "선짜 야시장",
+          "lat": 16.0608125,
+          "lng": 108.23168749999999,
+          "addr": "366J+8M, An Hải, Đà Nẵng 550000 베트남",
+          "area": "",
+          "country": "vn"
+        },
+        {
+          "name": "다낭 대성당",
+          "lat": 16.0666672,
+          "lng": 108.22318729999999,
+          "addr": "156 Trần Phú, Hải Châu, Đà Nẵng 550000 베트남",
+          "area": "",
+          "country": "vn"
+        },
+        {
+          "name": "한 시장",
+          "lat": 16.0682985,
+          "lng": 108.22423900000001,
+          "addr": "119 Trần Phú, Hải Châu, Đà Nẵng 550000 베트남",
+          "area": "",
+          "country": "vn"
+        },
+        {
+          "name": "린응사",
+          "lat": 16.0041067,
+          "lng": 108.2643023,
+          "addr": "Hòn Thủy Sơn, Ngũ Hành Sơn, Đà Nẵng 550000 베트남",
+          "area": "",
+          "country": "vn"
+        },
+        {
+          "name": "용다리",
+          "lat": 16.0611042,
+          "lng": 108.2276926,
+          "addr": "Cầu Rồng, An Hải, Đà Nẵng 550000 베트남",
+          "area": "",
+          "country": "vn"
+        }
+      ]
+    },
+    {
+      "id": "sample-036",
+      "source": "ai-sample",
+      "region": "타이베이",
+      "overseas": true,
+      "theme": "미술관·박물관",
+      "places": [
+        {
+          "name": "중정기념당",
+          "lat": 25.035501999999997,
+          "lng": 121.5201832,
+          "addr": "100 대만 타이베이 중정 구",
+          "area": "",
+          "country": "tw"
+        },
+        {
+          "name": "룽산사",
+          "lat": 25.037310599999998,
+          "lng": 121.49986539999999,
+          "addr": "No. 211, Guangzhou St, Wanhua District, Taipei City, 대만 10853",
+          "area": "",
+          "country": "tw"
+        },
+        {
+          "name": "시먼딩",
+          "lat": 25.0446664,
+          "lng": 121.5063096,
+          "addr": "108 대만 타이베이 완화 구 시먼띵",
+          "area": "",
+          "country": "tw"
+        }
+      ]
+    },
+    {
+      "id": "sample-037",
+      "source": "ai-sample",
+      "region": "타이베이",
+      "overseas": true,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "타이베이 101",
+          "lat": 25.0336752,
+          "lng": 121.56488309999999,
+          "addr": "110 대만 Taipei City, Xinyi District, Xicun Village, Section 5, Xinyi Rd, 7號89樓",
+          "area": "",
+          "country": "tw"
+        },
+        {
+          "name": "샹산",
+          "lat": 25.027223,
+          "lng": 121.57649889999999,
+          "addr": "110 대만 臺北市信義區象山",
+          "area": "",
+          "country": "tw"
+        },
+        {
+          "name": "라오허제 야시장",
+          "lat": 25.0508854,
+          "lng": 121.5774891,
+          "addr": "Raohe St, Ciyou Village, Songshan District, Taipei City, 대만 105",
+          "area": "",
+          "country": "tw"
+        }
+      ]
+    },
+    {
+      "id": "sample-038",
+      "source": "ai-sample",
+      "region": "제주",
+      "overseas": false,
+      "theme": "사진 명소",
+      "places": [
+        {
+          "name": "온더스톤 게스트하우스 제주성산일출봉점",
+          "lat": 33.4700924,
+          "lng": 126.9306948,
+          "addr": "제주특별자치도 서귀포시 성산읍 성산등용로 100-4",
+          "country": "kr"
+        },
+        {
+          "name": "섭지코지",
+          "lat": 33.423768,
+          "lng": 126.93078,
+          "addr": "제주특별자치도 서귀포시 성산읍 고성리",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-039",
+      "source": "ai-sample",
+      "region": "오사카",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "쓰텐카쿠",
+          "lat": 34.6524992,
+          "lng": 135.50630580000004,
+          "addr": "1-chōme-18-6 Ebisuhigashi, Naniwa Ward, Osaka, 556-0002 일본",
+          "area": "Naniwa Ward",
+          "country": "jp"
+        },
+        {
+          "name": "신세카이",
+          "lat": 34.651601299999996,
+          "lng": 135.50595619999999,
+          "addr": "2 Chome-5 Ebisuhigashi, Naniwa Ward, Osaka, 556-0002 일본",
+          "area": "Naniwa Ward",
+          "country": "jp"
+        },
+        {
+          "name": "덴노지 공원",
+          "lat": 34.6507248,
+          "lng": 135.51041510000002,
+          "addr": "5-55 Chausuyamachō, Tennoji Ward, Osaka, 543-0063 일본",
+          "area": "Tennoji Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-040",
+      "source": "ai-sample",
+      "region": "바르셀로나",
+      "overseas": true,
+      "theme": "사진 명소",
+      "places": [
+        {
+          "name": "사그라다 파밀리아",
+          "lat": 41.4036299,
+          "lng": 2.1743558,
+          "addr": "Carrer de Mallorca, 401, Eixample, 08013 Barcelona, 스페인",
+          "area": "Eixample",
+          "country": "es"
+        },
+        {
+          "name": "카사 밀라",
+          "lat": 41.3952155,
+          "lng": 2.1619024,
+          "addr": "Pg. de Gràcia, 92, Eixample, 08008 Barcelona, 스페인",
+          "area": "Eixample",
+          "country": "es"
+        },
+        {
+          "name": "그라시아 거리",
+          "lat": 41.3880412,
+          "lng": 2.170273,
+          "addr": "Pg. de Gràcia, Barcelona, 스페인",
+          "area": "",
+          "country": "es"
+        },
+        {
+          "name": "카사 바트요",
+          "lat": 41.3917,
+          "lng": 2.164918,
+          "addr": "Pg. de Gràcia, 43, Eixample, 08007 Barcelona, 스페인",
+          "area": "Eixample",
+          "country": "es"
+        }
+      ]
+    },
+    {
+      "id": "sample-041",
+      "source": "ai-sample",
+      "region": "서울",
+      "overseas": false,
+      "theme": "맛집 탐방",
+      "places": [
+        {
+          "name": "덕수궁",
+          "lat": 37.5660945,
+          "lng": 126.9749148,
+          "addr": "서울특별시 중구 세종대로 99 덕수궁",
+          "country": "kr"
+        },
+        {
+          "name": "청계천",
+          "lat": 37.5696512,
+          "lng": 127.0056375,
+          "addr": "서울특별시 종로구 창신동",
+          "country": "kr"
+        },
+        {
+          "name": "광장시장",
+          "lat": 37.5701661,
+          "lng": 126.9990691,
+          "addr": "서울특별시 종로구 창경궁로 88",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-042",
+      "source": "ai-sample",
+      "region": "오사카",
+      "overseas": true,
+      "theme": "역사·문화",
+      "places": [
+        {
+          "name": "덴노지 공원",
+          "lat": 34.6507248,
+          "lng": 135.51041510000002,
+          "addr": "5-55 Chausuyamachō, Tennoji Ward, Osaka, 543-0063 일본",
+          "area": "Tennoji Ward",
+          "country": "jp"
+        },
+        {
+          "name": "신세카이",
+          "lat": 34.651601299999996,
+          "lng": 135.50595619999999,
+          "addr": "2 Chome-5 Ebisuhigashi, Naniwa Ward, Osaka, 556-0002 일본",
+          "area": "Naniwa Ward",
+          "country": "jp"
+        },
+        {
+          "name": "쓰텐카쿠",
+          "lat": 34.6524992,
+          "lng": 135.50630580000004,
+          "addr": "1-chōme-18-6 Ebisuhigashi, Naniwa Ward, Osaka, 556-0002 일본",
+          "area": "Naniwa Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-043",
+      "source": "ai-sample",
+      "region": "바르셀로나",
+      "overseas": true,
+      "theme": "가족 여행",
+      "places": [
+        {
+          "name": "사그라다 파밀리아",
+          "lat": 41.4036299,
+          "lng": 2.1743558,
+          "addr": "Carrer de Mallorca, 401, Eixample, 08013 Barcelona, 스페인",
+          "area": "Eixample",
+          "country": "es"
+        },
+        {
+          "name": "카사 밀라",
+          "lat": 41.3952155,
+          "lng": 2.1619024,
+          "addr": "Pg. de Gràcia, 92, Eixample, 08008 Barcelona, 스페인",
+          "area": "Eixample",
+          "country": "es"
+        },
+        {
+          "name": "그라시아 거리",
+          "lat": 41.3880412,
+          "lng": 2.170273,
+          "addr": "Pg. de Gràcia, Barcelona, 스페인",
+          "area": "",
+          "country": "es"
+        }
+      ]
+    },
+    {
+      "id": "sample-044",
+      "source": "ai-sample",
+      "region": "런던",
+      "overseas": true,
+      "theme": "미술관·박물관",
+      "places": [
+        {
+          "name": "대영박물관",
+          "lat": 51.5194133,
+          "lng": -0.1269566,
+          "addr": "Great Russell St, London WC1B 3DG 영국",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "코번트 가든",
+          "lat": 51.5116571,
+          "lng": -0.12404359999999999,
+          "addr": "영국 런던 코번트 가든",
+          "area": "코번트 가든",
+          "country": "gb"
+        },
+        {
+          "name": "리버티 백화점",
+          "lat": 51.513871699999996,
+          "lng": -0.1400263,
+          "addr": "Regent St., Carnaby, London W1B 5AH 영국",
+          "area": "",
+          "country": "gb"
+        }
+      ]
+    },
+    {
+      "id": "sample-045",
+      "source": "ai-sample",
+      "region": "방콕",
+      "overseas": true,
+      "theme": "맛집 탐방",
+      "places": [
+        {
+          "name": "왓 포",
+          "lat": 13.7464237,
+          "lng": 100.4927733,
+          "addr": "2 Thanon Sanam Chai, Khwaeng Phra Borom Maha Ratchawang, Khet Phra Nakhon, Krung Thep Maha Nakhon 10200 태국",
+          "area": "Khet Phra Nakhon",
+          "country": "th"
+        },
+        {
+          "name": "왓 아룬",
+          "lat": 13.743865200000002,
+          "lng": 100.488444,
+          "addr": "158 Thanon Wang Doem, Khwaeng Wat Arun, Khet Bangkok Yai, Krung Thep Maha Nakhon 10600 태국",
+          "area": "Khet Bangkok Yai",
+          "country": "th"
+        },
+        {
+          "name": "왕궁",
+          "lat": 13.7498558,
+          "lng": 100.4915765,
+          "addr": "Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200 태국",
+          "area": "Phra Nakhon",
+          "country": "th"
+        }
+      ]
+    },
+    {
+      "id": "sample-046",
+      "source": "ai-sample",
+      "region": "방콕",
+      "overseas": true,
+      "theme": "사진 명소",
+      "places": [
+        {
+          "name": "카오산 로드",
+          "lat": 13.7589206,
+          "lng": 100.4972578,
+          "addr": "Thanon Khao San, Khwaeng Talat Yot, Khet Phra Nakhon, Krung Thep Maha Nakhon 10200 태국",
+          "area": "Khet Phra Nakhon",
+          "country": "th"
+        },
+        {
+          "name": "왕궁",
+          "lat": 13.7498558,
+          "lng": 100.4915765,
+          "addr": "Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200 태국",
+          "area": "Phra Nakhon",
+          "country": "th"
+        },
+        {
+          "name": "왓 아룬",
+          "lat": 13.743865200000002,
+          "lng": 100.488444,
+          "addr": "158 Thanon Wang Doem, Khwaeng Wat Arun, Khet Bangkok Yai, Krung Thep Maha Nakhon 10600 태국",
+          "area": "Khet Bangkok Yai",
+          "country": "th"
+        },
+        {
+          "name": "왓 포",
+          "lat": 13.7464237,
+          "lng": 100.4927733,
+          "addr": "2 Thanon Sanam Chai, Khwaeng Phra Borom Maha Ratchawang, Khet Phra Nakhon, Krung Thep Maha Nakhon 10200 태국",
+          "area": "Khet Phra Nakhon",
+          "country": "th"
+        }
+      ]
+    },
+    {
+      "id": "sample-047",
+      "source": "ai-sample",
+      "region": "로마",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "트레비 분수",
+          "lat": 41.900932499999996,
+          "lng": 12.483312999999999,
+          "addr": "Piazza di Trevi, 00187 Roma RM, 이탈리아",
+          "area": "",
+          "country": "it"
+        },
+        {
+          "name": "스페인 계단",
+          "lat": 41.905989999999996,
+          "lng": 12.482775,
+          "addr": "Piazza di Spagna, 00187 Roma RM, 이탈리아",
+          "area": "",
+          "country": "it"
+        },
+        {
+          "name": "나보나 광장",
+          "lat": 41.8991633,
+          "lng": 12.4730742,
+          "addr": "Piazza Navona, 00186 Roma RM, 이탈리아",
+          "area": "",
+          "country": "it"
+        }
+      ]
+    },
+    {
+      "id": "sample-048",
+      "source": "ai-sample",
+      "region": "서울",
+      "overseas": false,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "바른갈치 더각 종로점",
+          "lat": 37.5720043,
+          "lng": 126.9858986,
+          "addr": "서울특별시 종로구 인사동길 15-13 1층 바른갈치 더각 종로점",
+          "country": "kr"
+        },
+        {
+          "name": "덕수궁",
+          "lat": 37.5660945,
+          "lng": 126.9749148,
+          "addr": "서울특별시 중구 세종대로 99 덕수궁",
+          "country": "kr"
+        },
+        {
+          "name": "북촌 한옥마을",
+          "lat": 37.581354,
+          "lng": 126.9850839,
+          "addr": "서울특별시 종로구 계동길 37",
+          "country": "kr"
+        },
+        {
+          "name": "N서울타워",
+          "lat": 37.5512168,
+          "lng": 126.9882475,
+          "addr": "서울특별시 용산구 남산공원길 105",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-049",
+      "source": "ai-sample",
+      "region": "파리",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "샹젤리제 거리",
+          "lat": 48.87294,
+          "lng": 2.2979343,
+          "addr": "Av. des Champs-Élysées, 75008 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "에펠탑",
+          "lat": 48.858370099999995,
+          "lng": 2.2944812999999997,
+          "addr": "Av. Gustave Eiffel, 75007 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "트로카데로 광장",
+          "lat": 48.8627982,
+          "lng": 2.2876042,
+          "addr": "Pl. du Trocadéro et du 11 Novembre, Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "센강 유람선",
+          "lat": 48.8640106,
+          "lng": 2.3059374,
+          "addr": "Pont de l'Alma, Port de la Conférence, 75008 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "개선문",
+          "lat": 48.8737917,
+          "lng": 2.2950274999999998,
+          "addr": "Pl. Charles de Gaulle, 75008 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        }
+      ]
+    },
+    {
+      "id": "sample-050",
+      "source": "ai-sample",
+      "region": "도쿄",
+      "overseas": true,
+      "theme": "역사·문화",
+      "places": [
+        {
+          "name": "오모테산도",
+          "lat": 35.667355,
+          "lng": 139.707743,
+          "addr": "Omote-Sando Ave, Tokyo, 일본",
+          "area": "",
+          "country": "jp"
+        },
+        {
+          "name": "시부야 스카이",
+          "lat": 35.6586719,
+          "lng": 139.7019848,
+          "addr": "일본 〒150-6145 Tokyo, Shibuya, 2-chōme−24−１２ スクランブルスクエア 14階・45階 46階・屋上",
+          "area": "24",
+          "country": "jp"
+        },
+        {
+          "name": "다케시타 거리",
+          "lat": 35.6710335,
+          "lng": 139.7051821,
+          "addr": "Takeshita St, 1-chōme Jingūmae, Shibuya, Tokyo 150-0001 일본",
+          "area": "1-chōme",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-051",
+      "source": "ai-sample",
+      "region": "타이베이",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "타이베이 101",
+          "lat": 25.0336752,
+          "lng": 121.56488309999999,
+          "addr": "110 대만 Taipei City, Xinyi District, Xicun Village, Section 5, Xinyi Rd, 7號89樓",
+          "area": "",
+          "country": "tw"
+        },
+        {
+          "name": "국립 국부기념관",
+          "lat": 25.037923,
+          "lng": 121.5577136,
+          "addr": "Guangfu S Rd, Xinyi District, Taipei City, 대만 110",
+          "area": "",
+          "country": "tw"
+        },
+        {
+          "name": "라오허제 야시장",
+          "lat": 25.0508854,
+          "lng": 121.5774891,
+          "addr": "Raohe St, Ciyou Village, Songshan District, Taipei City, 대만 105",
+          "area": "",
+          "country": "tw"
+        }
+      ]
+    },
+    {
+      "id": "sample-052",
+      "source": "ai-sample",
+      "region": "부산",
+      "overseas": false,
+      "theme": "미술관·박물관",
+      "places": [
+        {
+          "name": "해운대해수욕장",
+          "lat": 35.1581445,
+          "lng": 129.1583542,
+          "addr": "부산광역시 해운대구 우동",
+          "country": "kr"
+        },
+        {
+          "name": "더베이101",
+          "lat": 35.156587,
+          "lng": 129.1520678,
+          "addr": "부산광역시 해운대구 동백로 52 더베이101",
+          "country": "kr"
+        },
+        {
+          "name": "광안리바당집",
+          "lat": 35.1521233,
+          "lng": 129.1170044,
+          "addr": "부산광역시 수영구 광안해변로 199 2층",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-053",
+      "source": "ai-sample",
+      "region": "로마",
+      "overseas": true,
+      "theme": "사진 명소",
+      "places": [
+        {
+          "name": "산탄젤로 성",
+          "lat": 41.9030632,
+          "lng": 12.466275999999999,
+          "addr": "Lungotevere Castello, 50, 00193 Roma RM, 이탈리아",
+          "area": "",
+          "country": "it"
+        },
+        {
+          "name": "트라스테베레",
+          "lat": 41.8848294,
+          "lng": 12.4704017,
+          "addr": "Trastevere, Rome, Metropolitan City of Rome Capital, 이탈리아",
+          "area": "",
+          "country": "it"
+        }
+      ]
+    },
+    {
+      "id": "sample-054",
+      "source": "ai-sample",
+      "region": "후쿠오카",
+      "overseas": true,
+      "theme": "가족 여행",
+      "places": [
+        {
+          "name": "구시다 신사",
+          "lat": 33.5929546,
+          "lng": 130.41045889999998,
+          "addr": "1-41 Kamikawabatamachi, Hakata Ward, Fukuoka, 812-0026 일본",
+          "area": "Hakata Ward",
+          "country": "jp"
+        },
+        {
+          "name": "캐널시티 하카타",
+          "lat": 33.5896305,
+          "lng": 130.41094780000003,
+          "addr": "1-chōme-2-2 Sumiyoshi, Hakata Ward, Fukuoka, 812-0018 일본",
+          "area": "Hakata Ward",
+          "country": "jp"
+        },
+        {
+          "name": "후쿠오카 타워",
+          "lat": 33.5932846,
+          "lng": 130.35151,
+          "addr": "2-chōme-3-26 Momochihama, Sawara Ward, Fukuoka, 814-0001 일본",
+          "area": "Sawara Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-055",
+      "source": "ai-sample",
+      "region": "파리",
+      "overseas": true,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "몽마르트르 테르트르 광장",
+          "lat": 48.886572799999996,
+          "lng": 2.3408278,
+          "addr": "Pl. du Tertre, 75018 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "사크레쾨르 대성당",
+          "lat": 48.886704599999995,
+          "lng": 2.3431043,
+          "addr": "35 Rue du Chevalier de la Barre, 75018 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "물랭 루주",
+          "lat": 48.8841232,
+          "lng": 2.3322518999999997,
+          "addr": "82 Bd de Clichy, 75018 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        }
+      ]
+    },
+    {
+      "id": "sample-056",
+      "source": "ai-sample",
+      "region": "부산",
+      "overseas": false,
+      "theme": "가족 여행",
+      "places": [
+        {
+          "name": "해운대해수욕장",
+          "lat": 35.1581445,
+          "lng": 129.1583542,
+          "addr": "부산광역시 해운대구 우동",
+          "country": "kr"
+        },
+        {
+          "name": "더베이101",
+          "lat": 35.156587,
+          "lng": 129.1520678,
+          "addr": "부산광역시 해운대구 동백로 52 더베이101",
+          "country": "kr"
+        },
+        {
+          "name": "동백섬",
+          "lat": 35.1539199,
+          "lng": 129.152185,
+          "addr": "부산광역시 해운대구 우동 710-1",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-057",
+      "source": "ai-sample",
+      "region": "파리",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "에펠탑",
+          "lat": 48.858370099999995,
+          "lng": 2.2944812999999997,
+          "addr": "Av. Gustave Eiffel, 75007 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "개선문",
+          "lat": 48.8737917,
+          "lng": 2.2950274999999998,
+          "addr": "Pl. Charles de Gaulle, 75008 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "트로카데로 광장",
+          "lat": 48.8627982,
+          "lng": 2.2876042,
+          "addr": "Pl. du Trocadéro et du 11 Novembre, Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        }
+      ]
+    },
+    {
+      "id": "sample-058",
+      "source": "ai-sample",
+      "region": "홍콩",
+      "overseas": true,
+      "theme": "가족 여행",
+      "places": [
+        {
+          "name": "레이디스 마켓",
+          "lat": 22.317608999999997,
+          "lng": 114.1709284,
+          "addr": "Tung Choi St, Mong Kok, Kowloon, 홍콩",
+          "area": "",
+          "country": "hk"
+        },
+        {
+          "name": "스타페리 선착장",
+          "lat": 22.293763,
+          "lng": 114.168748,
+          "addr": "홍콩 가우룽 침사추이",
+          "area": "",
+          "country": "hk"
+        },
+        {
+          "name": "침사추이 스타의 거리",
+          "lat": 22.2959261,
+          "lng": 114.1768374,
+          "addr": "Ave of Stars, 홍콩",
+          "area": "",
+          "country": "hk"
+        }
+      ]
+    },
+    {
+      "id": "sample-059",
+      "source": "ai-sample",
+      "region": "오사카",
+      "overseas": true,
+      "theme": "미술관·박물관",
+      "places": [
+        {
+          "name": "쓰텐카쿠",
+          "lat": 34.6524992,
+          "lng": 135.50630580000004,
+          "addr": "1-chōme-18-6 Ebisuhigashi, Naniwa Ward, Osaka, 556-0002 일본",
+          "area": "Naniwa Ward",
+          "country": "jp"
+        },
+        {
+          "name": "신세카이",
+          "lat": 34.651601299999996,
+          "lng": 135.50595619999999,
+          "addr": "2 Chome-5 Ebisuhigashi, Naniwa Ward, Osaka, 556-0002 일본",
+          "area": "Naniwa Ward",
+          "country": "jp"
+        },
+        {
+          "name": "아베노 하루카스",
+          "lat": 34.6460706,
+          "lng": 135.5134771,
+          "addr": "1-chōme-1-43 Abenosuji, Abeno Ward, Osaka, 545-6016 일본",
+          "area": "Abeno Ward",
+          "country": "jp"
+        },
+        {
+          "name": "덴노지 공원",
+          "lat": 34.6507248,
+          "lng": 135.51041510000002,
+          "addr": "5-55 Chausuyamachō, Tennoji Ward, Osaka, 543-0063 일본",
+          "area": "Tennoji Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-060",
+      "source": "ai-sample",
+      "region": "싱가포르",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "마리나 베이 샌즈",
+          "lat": 1.2837574999999999,
+          "lng": 103.8591065,
+          "addr": "10 Bayfront Ave, Singapore 018956",
+          "area": "",
+          "country": "sg"
+        },
+        {
+          "name": "클락 키",
+          "lat": 1.2906024,
+          "lng": 103.84647419999999,
+          "addr": "3 River Valley Rd, 싱가포르 179024",
+          "area": "",
+          "country": "sg"
+        },
+        {
+          "name": "멀라이언 파크",
+          "lat": 1.2867449,
+          "lng": 103.85438719999999,
+          "addr": "1 Fullerton Rd, 싱가포르 049213",
+          "area": "",
+          "country": "sg"
+        },
+        {
+          "name": "가든스 바이 더 베이",
+          "lat": 1.2815683,
+          "lng": 103.8636132,
+          "addr": "18 Marina Gardens Dr, 싱가포르 018953",
+          "area": "",
+          "country": "sg"
+        }
+      ]
+    },
+    {
+      "id": "sample-061",
+      "source": "ai-sample",
+      "region": "타이베이",
+      "overseas": true,
+      "theme": "맛집 탐방",
+      "places": [
+        {
+          "name": "국립 국부기념관",
+          "lat": 25.037923,
+          "lng": 121.5577136,
+          "addr": "Guangfu S Rd, Xinyi District, Taipei City, 대만 110",
+          "area": "",
+          "country": "tw"
+        },
+        {
+          "name": "타이베이 101",
+          "lat": 25.0336752,
+          "lng": 121.56488309999999,
+          "addr": "110 대만 Taipei City, Xinyi District, Xicun Village, Section 5, Xinyi Rd, 7號89樓",
+          "area": "",
+          "country": "tw"
+        },
+        {
+          "name": "라오허제 야시장",
+          "lat": 25.0508854,
+          "lng": 121.5774891,
+          "addr": "Raohe St, Ciyou Village, Songshan District, Taipei City, 대만 105",
+          "area": "",
+          "country": "tw"
+        },
+        {
+          "name": "샹산",
+          "lat": 25.027223,
+          "lng": 121.57649889999999,
+          "addr": "110 대만 臺北市信義區象山",
+          "area": "",
+          "country": "tw"
+        }
+      ]
+    },
+    {
+      "id": "sample-062",
+      "source": "ai-sample",
+      "region": "후쿠오카",
+      "overseas": true,
+      "theme": "맛집 탐방",
+      "places": [
+        {
+          "name": "후쿠오카 타워",
+          "lat": 33.5932846,
+          "lng": 130.35151,
+          "addr": "2-chōme-3-26 Momochihama, Sawara Ward, Fukuoka, 814-0001 일본",
+          "area": "Sawara Ward",
+          "country": "jp"
+        },
+        {
+          "name": "캐널시티 하카타",
+          "lat": 33.5896305,
+          "lng": 130.41094780000003,
+          "addr": "1-chōme-2-2 Sumiyoshi, Hakata Ward, Fukuoka, 812-0018 일본",
+          "area": "Hakata Ward",
+          "country": "jp"
+        },
+        {
+          "name": "구시다 신사",
+          "lat": 33.5929546,
+          "lng": 130.41045889999998,
+          "addr": "1-41 Kamikawabatamachi, Hakata Ward, Fukuoka, 812-0026 일본",
+          "area": "Hakata Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-063",
+      "source": "ai-sample",
+      "region": "런던",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "런던탑",
+          "lat": 51.508112399999995,
+          "lng": -0.0759493,
+          "addr": "영국 EC3N 4AB 런던",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "타워 브리지",
+          "lat": 51.5054564,
+          "lng": -0.07535649999999999,
+          "addr": "Tower Bridge Rd, London SE1 2UP 영국",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "테이트 모던",
+          "lat": 51.507595300000006,
+          "lng": -0.0993564,
+          "addr": "Bankside, London SE1 9TG 영국",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "세인트 폴 대성당",
+          "lat": 51.5138453,
+          "lng": -0.0983506,
+          "addr": "St. Paul's Churchyard, London EC4M 8AD 영국",
+          "area": "",
+          "country": "gb"
+        }
+      ]
+    },
+    {
+      "id": "sample-064",
+      "source": "ai-sample",
+      "region": "제주",
+      "overseas": false,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "금능해수욕장",
+          "lat": 33.3893717,
+          "lng": 126.2345066,
+          "addr": "제주특별자치도 제주시 한림읍 금능리",
+          "country": "kr"
+        },
+        {
+          "name": "협재해수욕장",
+          "lat": 33.3943224,
+          "lng": 126.23989,
+          "addr": "제주특별자치도 제주시 한림읍 협재리 2497-1",
+          "country": "kr"
+        },
+        {
+          "name": "한림공원",
+          "lat": 33.38939,
+          "lng": 126.240282,
+          "addr": "제주특별자치도 제주시 한림읍 한림로 300",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-065",
+      "source": "ai-sample",
+      "region": "로마",
+      "overseas": true,
+      "theme": "미술관·박물관",
+      "places": [
+        {
+          "name": "판테온",
+          "lat": 41.8986108,
+          "lng": 12.4768729,
+          "addr": "Piazza della Rotonda, 00186 Roma RM, 이탈리아",
+          "area": "",
+          "country": "it"
+        },
+        {
+          "name": "트레비 분수",
+          "lat": 41.900932499999996,
+          "lng": 12.483312999999999,
+          "addr": "Piazza di Trevi, 00187 Roma RM, 이탈리아",
+          "area": "",
+          "country": "it"
+        },
+        {
+          "name": "스페인 계단",
+          "lat": 41.905989999999996,
+          "lng": 12.482775,
+          "addr": "Piazza di Spagna, 00187 Roma RM, 이탈리아",
+          "area": "",
+          "country": "it"
+        }
+      ]
+    },
+    {
+      "id": "sample-066",
+      "source": "ai-sample",
+      "region": "후쿠오카",
+      "overseas": true,
+      "theme": "맛집 탐방",
+      "places": [
+        {
+          "name": "나카스 포장마차 거리",
+          "lat": 33.5906696,
+          "lng": 130.4079063,
+          "addr": "일본 〒810-0801 福岡県福岡市博多区中洲１丁目８ 那珂川 通り",
+          "area": "博多区",
+          "country": "jp"
+        },
+        {
+          "name": "오호리 공원",
+          "lat": 33.586206499999996,
+          "lng": 130.3764646,
+          "addr": "일본 〒810-0051 Fukuoka, Chuo Ward, Ōhorikōen, 1 公園管理事務所",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "캐널시티 하카타",
+          "lat": 33.5896305,
+          "lng": 130.41094780000003,
+          "addr": "1-chōme-2-2 Sumiyoshi, Hakata Ward, Fukuoka, 812-0018 일본",
+          "area": "Hakata Ward",
+          "country": "jp"
+        },
+        {
+          "name": "후쿠오카 타워",
+          "lat": 33.5932846,
+          "lng": 130.35151,
+          "addr": "2-chōme-3-26 Momochihama, Sawara Ward, Fukuoka, 814-0001 일본",
+          "area": "Sawara Ward",
+          "country": "jp"
+        },
+        {
+          "name": "텐진 지하상가",
+          "lat": 33.5913757,
+          "lng": 130.3988893,
+          "addr": "일본 〒810-0001 Fukuoka, Chuo Ward, Tenjin, 2-chōme−1, 地下1・2・3号",
+          "area": "Chuo Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-067",
+      "source": "ai-sample",
+      "region": "오사카",
+      "overseas": true,
+      "theme": "역사·문화",
+      "places": [
+        {
+          "name": "도톤보리",
+          "lat": 34.6687234,
+          "lng": 135.5012971,
+          "addr": "일본 〒542-0071 오사카부 오사카시 주오구 도톤보리 1 조메−9",
+          "area": "주오구",
+          "country": "jp"
+        },
+        {
+          "name": "아메리카무라",
+          "lat": 34.671931799999996,
+          "lng": 135.4988498,
+          "addr": "일본 〒542-0086 오사카부 오사카시 주오구 히가시신사이바시 1 조메 아메리카무라",
+          "area": "주오구",
+          "country": "jp"
+        },
+        {
+          "name": "구로몬 시장",
+          "lat": 34.665351099999995,
+          "lng": 135.5062417,
+          "addr": "2-chōme-4-1 Nipponbashi, Chuo Ward, Osaka, 542-0073 일본",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "호젠지 요코초",
+          "lat": 34.6681187,
+          "lng": 135.50261039999998,
+          "addr": "1 Chome-1 Namba, Chuo Ward, Osaka, 542-0076 일본",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "신사이바시스지",
+          "lat": 34.6725086,
+          "lng": 135.5013657,
+          "addr": "1-chōme-6-6 Shinsaibashisuji, Chuo Ward, Osaka, 542-0085 일본",
+          "area": "Chuo Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-068",
+      "source": "ai-sample",
+      "region": "타이베이",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "국립고궁박물원",
+          "lat": 25.1023554,
+          "lng": 121.54849250000001,
+          "addr": "No. 221, Sec 2, Zhi Shan Rd, Shilin District, Taipei City, 대만 111",
+          "area": "",
+          "country": "tw"
+        },
+        {
+          "name": "스린 야시장",
+          "lat": 25.0884972,
+          "lng": 121.52435039999999,
+          "addr": "No. 101, Jihe Rd, Yixin Village, Shilin District, Taipei City, 대만 111",
+          "area": "",
+          "country": "tw"
+        }
+      ]
+    },
+    {
+      "id": "sample-069",
+      "source": "ai-sample",
+      "region": "방콕",
+      "overseas": true,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "왓 포",
+          "lat": 13.7464237,
+          "lng": 100.4927733,
+          "addr": "2 Thanon Sanam Chai, Khwaeng Phra Borom Maha Ratchawang, Khet Phra Nakhon, Krung Thep Maha Nakhon 10200 태국",
+          "area": "Khet Phra Nakhon",
+          "country": "th"
+        },
+        {
+          "name": "왓 아룬",
+          "lat": 13.743865200000002,
+          "lng": 100.488444,
+          "addr": "158 Thanon Wang Doem, Khwaeng Wat Arun, Khet Bangkok Yai, Krung Thep Maha Nakhon 10600 태국",
+          "area": "Khet Bangkok Yai",
+          "country": "th"
+        },
+        {
+          "name": "왕궁",
+          "lat": 13.7498558,
+          "lng": 100.4915765,
+          "addr": "Phra Borom Maha Ratchawang, Phra Nakhon, Bangkok 10200 태국",
+          "area": "Phra Nakhon",
+          "country": "th"
+        }
+      ]
+    },
+    {
+      "id": "sample-070",
+      "source": "ai-sample",
+      "region": "교토",
+      "overseas": true,
+      "theme": "데이트",
+      "places": [
+        {
+          "name": "니넨자카",
+          "lat": 34.9983989,
+          "lng": 135.7808431,
+          "addr": "Higashiyama Ward, Masuyacho, ２丁目-363-12 清水 東山区 京都市 京都府 605-0826 일본",
+          "area": "東山区",
+          "country": "jp"
+        },
+        {
+          "name": "야사카 신사",
+          "lat": 35.0036559,
+          "lng": 135.7785534,
+          "addr": "625 Gionmachi Kitagawa, Higashiyama Ward, Kyoto, 605-0073 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        },
+        {
+          "name": "기요미즈데라",
+          "lat": 34.9946662,
+          "lng": 135.784661,
+          "addr": "1-chōme-294 Kiyomizu, Higashiyama Ward, Kyoto, 605-0862 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        },
+        {
+          "name": "철학의 길",
+          "lat": 35.0266194,
+          "lng": 135.795457,
+          "addr": "일본 〒606-8426 교토부 교토시 사쿄구 시시가타니 데라노마에초",
+          "area": "사쿄구",
+          "country": "jp"
+        },
+        {
+          "name": "기온",
+          "lat": 35.003781599999996,
+          "lng": 135.777245,
+          "addr": "Gion, Higashiyama Ward, Kyoto, 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-071",
+      "source": "ai-sample",
+      "region": "도쿄",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "도쿄 스카이트리",
+          "lat": 35.7100627,
+          "lng": 139.81070040000003,
+          "addr": "1-chōme-1-2 Oshiage, Sumida City, Tokyo 131-0045 일본",
+          "area": "1",
+          "country": "jp"
+        },
+        {
+          "name": "센소지",
+          "lat": 35.7147651,
+          "lng": 139.7966553,
+          "addr": "2-chōme-3-1 Asakusa, Taito City, Tokyo 111-0032 일본",
+          "area": "3",
+          "country": "jp"
+        },
+        {
+          "name": "우에노 공원",
+          "lat": 35.7147557,
+          "lng": 139.7734312,
+          "addr": "일본 〒110-0007 도쿄도 다이토구 우에노코엔 4",
+          "area": "우에노코엔",
+          "country": "jp"
+        },
+        {
+          "name": "나카미세 거리",
+          "lat": 35.711841299999996,
+          "lng": 139.7964542,
+          "addr": "1-chōme-36-3 Asakusa, Taito City, Tokyo 111-0032 일본",
+          "area": "36",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-072",
+      "source": "ai-sample",
+      "region": "방콕",
+      "overseas": true,
+      "theme": "가족 여행",
+      "places": [
+        {
+          "name": "시암 파라곤",
+          "lat": 13.7461302,
+          "lng": 100.53477919999999,
+          "addr": "991 Rama I Rd, Khwaeng Pathum Wan, Pathum Wan, Krung Thep Maha Nakhon 10330 태국",
+          "area": "Pathum Wan",
+          "country": "th"
+        },
+        {
+          "name": "짐 톰슨 하우스",
+          "lat": 13.7493569,
+          "lng": 100.5281613,
+          "addr": "6 Soi Kasem San 2, Khwaeng Wang Mai, Pathum Wan, Krung Thep Maha Nakhon 10330 태국",
+          "area": "Pathum Wan",
+          "country": "th"
+        },
+        {
+          "name": "룸피니 공원",
+          "lat": 13.731428099999999,
+          "lng": 100.5416984,
+          "addr": "Lumphini, Pathum Wan, Bangkok 10330 태국",
+          "area": "Pathum Wan",
+          "country": "th"
+        },
+        {
+          "name": "아이콘시암",
+          "lat": 13.7268131,
+          "lng": 100.51036669999999,
+          "addr": "299 Charoen Nakhon Rd, Khwaeng Khlong Ton Sai, Khet Khlong San, Krung Thep Maha Nakhon 10600 태국",
+          "area": "Khet Khlong San",
+          "country": "th"
+        }
+      ]
+    },
+    {
+      "id": "sample-073",
+      "source": "ai-sample",
+      "region": "파리",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "마레 지구",
+          "lat": 48.861232699999995,
+          "lng": 2.3581892,
+          "addr": "프랑스 파리 르 마헤",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "튈르리 정원",
+          "lat": 48.863491599999996,
+          "lng": 2.3274942999999997,
+          "addr": "프랑스 75001 파리",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "루브르 박물관",
+          "lat": 48.8606111,
+          "lng": 2.337644,
+          "addr": "프랑스 75001 파리",
+          "area": "",
+          "country": "fr"
+        },
+        {
+          "name": "노트르담 대성당",
+          "lat": 48.85296820000001,
+          "lng": 2.3499021,
+          "addr": "6 Parvis Notre-Dame - Pl. Jean-Paul II, 75004 Paris, 프랑스",
+          "area": "",
+          "country": "fr"
+        }
+      ]
+    },
+    {
+      "id": "sample-074",
+      "source": "ai-sample",
+      "region": "방콕",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "짐 톰슨 하우스",
+          "lat": 13.7493569,
+          "lng": 100.5281613,
+          "addr": "6 Soi Kasem San 2, Khwaeng Wang Mai, Pathum Wan, Krung Thep Maha Nakhon 10330 태국",
+          "area": "Pathum Wan",
+          "country": "th"
+        },
+        {
+          "name": "룸피니 공원",
+          "lat": 13.731428099999999,
+          "lng": 100.5416984,
+          "addr": "Lumphini, Pathum Wan, Bangkok 10330 태국",
+          "area": "Pathum Wan",
+          "country": "th"
+        },
+        {
+          "name": "시암 파라곤",
+          "lat": 13.7461302,
+          "lng": 100.53477919999999,
+          "addr": "991 Rama I Rd, Khwaeng Pathum Wan, Pathum Wan, Krung Thep Maha Nakhon 10330 태국",
+          "area": "Pathum Wan",
+          "country": "th"
+        }
+      ]
+    },
+    {
+      "id": "sample-075",
+      "source": "ai-sample",
+      "region": "타이베이",
+      "overseas": true,
+      "theme": "사진 명소",
+      "places": [
+        {
+          "name": "국립고궁박물원",
+          "lat": 25.1023554,
+          "lng": 121.54849250000001,
+          "addr": "No. 221, Sec 2, Zhi Shan Rd, Shilin District, Taipei City, 대만 111",
+          "area": "",
+          "country": "tw"
+        },
+        {
+          "name": "스린 야시장",
+          "lat": 25.0884972,
+          "lng": 121.52435039999999,
+          "addr": "No. 101, Jihe Rd, Yixin Village, Shilin District, Taipei City, 대만 111",
+          "area": "",
+          "country": "tw"
+        }
+      ]
+    },
+    {
+      "id": "sample-076",
+      "source": "ai-sample",
+      "region": "제주",
+      "overseas": false,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "협재해수욕장",
+          "lat": 33.3943224,
+          "lng": 126.23989,
+          "addr": "제주특별자치도 제주시 한림읍 협재리 2497-1",
+          "country": "kr"
+        },
+        {
+          "name": "한림공원",
+          "lat": 33.38939,
+          "lng": 126.240282,
+          "addr": "제주특별자치도 제주시 한림읍 한림로 300",
+          "country": "kr"
+        },
+        {
+          "name": "금능해수욕장",
+          "lat": 33.3893717,
+          "lng": 126.2345066,
+          "addr": "제주특별자치도 제주시 한림읍 금능리",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-077",
+      "source": "ai-sample",
+      "region": "교토",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "도게쓰교",
+          "lat": 35.0128769,
+          "lng": 135.67777479999998,
+          "addr": "1-5 Sagatenryūji Susukinobabachō, Ukyo Ward, Kyoto, 616-8384 일본",
+          "area": "Ukyo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "아라시야마 대나무 숲",
+          "lat": 35.0168187,
+          "lng": 135.67130129999998,
+          "addr": "일본 〒616-8394 교토부 교토시 우쿄구 사가오구라야마 다부치야마초",
+          "area": "우쿄구",
+          "country": "jp"
+        },
+        {
+          "name": "덴류지",
+          "lat": 35.0158379,
+          "lng": 135.6737654,
+          "addr": "일본 〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町６８",
+          "area": "右京区",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-078",
+      "source": "ai-sample",
+      "region": "교토",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "후시미 이나리 신사",
+          "lat": 34.9676945,
+          "lng": 135.7791876,
+          "addr": "68 Fukakusa Yabunouchichō, Fushimi Ward, Kyoto, 612-0882 일본",
+          "area": "Fushimi Ward",
+          "country": "jp"
+        },
+        {
+          "name": "산주산겐도",
+          "lat": 34.9878845,
+          "lng": 135.7717126,
+          "addr": "657 Sanjūsangendōmawari, Higashiyama Ward, Kyoto, 605-0941 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        },
+        {
+          "name": "도후쿠지",
+          "lat": 34.976025,
+          "lng": 135.7737627,
+          "addr": "15-chōme-778 Honmachi, Higashiyama Ward, Kyoto, 605-0981 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-079",
+      "source": "ai-sample",
+      "region": "도쿄",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "센소지",
+          "lat": 35.7147651,
+          "lng": 139.7966553,
+          "addr": "2-chōme-3-1 Asakusa, Taito City, Tokyo 111-0032 일본",
+          "area": "3",
+          "country": "jp"
+        },
+        {
+          "name": "나카미세 거리",
+          "lat": 35.711841299999996,
+          "lng": 139.7964542,
+          "addr": "1-chōme-36-3 Asakusa, Taito City, Tokyo 111-0032 일본",
+          "area": "36",
+          "country": "jp"
+        },
+        {
+          "name": "도쿄 국립박물관",
+          "lat": 35.7188351,
+          "lng": 139.7765215,
+          "addr": "13-9 Uenokōen, Taito City, Tokyo 110-8712 일본",
+          "area": "13",
+          "country": "jp"
+        },
+        {
+          "name": "아메요코 시장",
+          "lat": 35.710068199999995,
+          "lng": 139.7746009,
+          "addr": "6-chōme-10-7 Ueno, Taito City, Tokyo 110-0005 일본",
+          "area": "10",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-080",
+      "source": "ai-sample",
+      "region": "오사카",
+      "overseas": true,
+      "theme": "가족 여행",
+      "places": [
+        {
+          "name": "구로몬 시장",
+          "lat": 34.665351099999995,
+          "lng": 135.5062417,
+          "addr": "2-chōme-4-1 Nipponbashi, Chuo Ward, Osaka, 542-0073 일본",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "도톤보리",
+          "lat": 34.6687234,
+          "lng": 135.5012971,
+          "addr": "일본 〒542-0071 오사카부 오사카시 주오구 도톤보리 1 조메−9",
+          "area": "주오구",
+          "country": "jp"
+        },
+        {
+          "name": "호젠지 요코초",
+          "lat": 34.6681187,
+          "lng": 135.50261039999998,
+          "addr": "1 Chome-1 Namba, Chuo Ward, Osaka, 542-0076 일본",
+          "area": "Chuo Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-081",
+      "source": "ai-sample",
+      "region": "부산",
+      "overseas": false,
+      "theme": "데이트",
+      "places": [
+        {
+          "name": "더베이101",
+          "lat": 35.156587,
+          "lng": 129.1520678,
+          "addr": "부산광역시 해운대구 동백로 52 더베이101",
+          "country": "kr"
+        },
+        {
+          "name": "해운대해수욕장",
+          "lat": 35.1581445,
+          "lng": 129.1583542,
+          "addr": "부산광역시 해운대구 우동",
+          "country": "kr"
+        },
+        {
+          "name": "동백섬",
+          "lat": 35.1539199,
+          "lng": 129.152185,
+          "addr": "부산광역시 해운대구 우동 710-1",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-082",
+      "source": "ai-sample",
+      "region": "서울",
+      "overseas": false,
+      "theme": "가족 여행",
+      "places": [
+        {
+          "name": "북촌 한옥마을",
+          "lat": 37.581354,
+          "lng": 126.9850839,
+          "addr": "서울특별시 종로구 계동길 37",
+          "country": "kr"
+        },
+        {
+          "name": "창덕궁",
+          "lat": 37.5826041,
+          "lng": 126.9919376,
+          "addr": "서울특별시 종로구 율곡로 99",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-083",
+      "source": "ai-sample",
+      "region": "제주",
+      "overseas": false,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "협재해수욕장",
+          "lat": 33.3943224,
+          "lng": 126.23989,
+          "addr": "제주특별자치도 제주시 한림읍 협재리 2497-1",
+          "country": "kr"
+        },
+        {
+          "name": "한림공원",
+          "lat": 33.38939,
+          "lng": 126.240282,
+          "addr": "제주특별자치도 제주시 한림읍 한림로 300",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-084",
+      "source": "ai-sample",
+      "region": "후쿠오카",
+      "overseas": true,
+      "theme": "자연·산책",
+      "places": [
+        {
+          "name": "오호리 공원",
+          "lat": 33.586206499999996,
+          "lng": 130.3764646,
+          "addr": "일본 〒810-0051 Fukuoka, Chuo Ward, Ōhorikōen, 1 公園管理事務所",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "구시다 신사",
+          "lat": 33.5929546,
+          "lng": 130.41045889999998,
+          "addr": "1-41 Kamikawabatamachi, Hakata Ward, Fukuoka, 812-0026 일본",
+          "area": "Hakata Ward",
+          "country": "jp"
+        },
+        {
+          "name": "텐진 지하상가",
+          "lat": 33.5913757,
+          "lng": 130.3988893,
+          "addr": "일본 〒810-0001 Fukuoka, Chuo Ward, Tenjin, 2-chōme−1, 地下1・2・3号",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "캐널시티 하카타",
+          "lat": 33.5896305,
+          "lng": 130.41094780000003,
+          "addr": "1-chōme-2-2 Sumiyoshi, Hakata Ward, Fukuoka, 812-0018 일본",
+          "area": "Hakata Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-085",
+      "source": "ai-sample",
+      "region": "싱가포르",
+      "overseas": true,
+      "theme": "데이트",
+      "places": [
+        {
+          "name": "가든스 바이 더 베이",
+          "lat": 1.2815683,
+          "lng": 103.8636132,
+          "addr": "18 Marina Gardens Dr, 싱가포르 018953",
+          "area": "",
+          "country": "sg"
+        },
+        {
+          "name": "차이나타운",
+          "lat": 1.2814942,
+          "lng": 103.8448202,
+          "addr": "Chinatown, 싱가포르",
+          "area": "",
+          "country": "sg"
+        },
+        {
+          "name": "마리나 베이 샌즈",
+          "lat": 1.2837574999999999,
+          "lng": 103.8591065,
+          "addr": "10 Bayfront Ave, Singapore 018956",
+          "area": "",
+          "country": "sg"
+        },
+        {
+          "name": "클락 키",
+          "lat": 1.2906024,
+          "lng": 103.84647419999999,
+          "addr": "3 River Valley Rd, 싱가포르 179024",
+          "area": "",
+          "country": "sg"
+        },
+        {
+          "name": "멀라이언 파크",
+          "lat": 1.2867449,
+          "lng": 103.85438719999999,
+          "addr": "1 Fullerton Rd, 싱가포르 049213",
+          "area": "",
+          "country": "sg"
+        }
+      ]
+    },
+    {
+      "id": "sample-086",
+      "source": "ai-sample",
+      "region": "홍콩",
+      "overseas": true,
+      "theme": "미술관·박물관",
+      "places": [
+        {
+          "name": "침사추이 스타의 거리",
+          "lat": 22.2959261,
+          "lng": 114.1768374,
+          "addr": "Ave of Stars, 홍콩",
+          "area": "",
+          "country": "hk"
+        },
+        {
+          "name": "스타페리 선착장",
+          "lat": 22.293763,
+          "lng": 114.168748,
+          "addr": "홍콩 가우룽 침사추이",
+          "area": "",
+          "country": "hk"
+        },
+        {
+          "name": "레이디스 마켓",
+          "lat": 22.317608999999997,
+          "lng": 114.1709284,
+          "addr": "Tung Choi St, Mong Kok, Kowloon, 홍콩",
+          "area": "",
+          "country": "hk"
+        }
+      ]
+    },
+    {
+      "id": "sample-087",
+      "source": "ai-sample",
+      "region": "제주",
+      "overseas": false,
+      "theme": "쇼핑",
+      "places": [
+        {
+          "name": "온더스톤 게스트하우스 제주성산일출봉점",
+          "lat": 33.4700924,
+          "lng": 126.9306948,
+          "addr": "제주특별자치도 서귀포시 성산읍 성산등용로 100-4",
+          "country": "kr"
+        },
+        {
+          "name": "섭지코지",
+          "lat": 33.423768,
+          "lng": 126.93078,
+          "addr": "제주특별자치도 서귀포시 성산읍 고성리",
+          "country": "kr"
+        },
+        {
+          "name": "광치기해변",
+          "lat": 33.4511713,
+          "lng": 126.9243828,
+          "addr": "제주특별자치도 서귀포시 성산읍 고성리 224-33",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-088",
+      "source": "ai-sample",
+      "region": "오사카",
+      "overseas": true,
+      "theme": "쇼핑",
+      "places": [
+        {
+          "name": "나카노시마 공원",
+          "lat": 34.692835699999996,
+          "lng": 135.50712289999998,
+          "addr": "1 Chome-1 Nakanoshima, Kita Ward, Osaka, 530-0005 일본",
+          "area": "Kita Ward",
+          "country": "jp"
+        },
+        {
+          "name": "오사카성",
+          "lat": 34.6872571,
+          "lng": 135.5258546,
+          "addr": "1-1 Ōsakajō, Chuo Ward, Osaka, 540-0002 일본",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "우메다 스카이 빌딩",
+          "lat": 34.7052872,
+          "lng": 135.4896527,
+          "addr": "1-chōme-1-88 Ōyodonaka, Kita Ward, Osaka, 531-6023 일본",
+          "area": "Kita Ward",
+          "country": "jp"
+        },
+        {
+          "name": "덴진바시스지 상점가",
+          "lat": 34.7025467,
+          "lng": 135.51145409999998,
+          "addr": "三丁目, 2-chōme-3 Tenjinbashi, Kita Ward, Osaka, 530-0041 일본",
+          "area": "Kita Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-089",
+      "source": "ai-sample",
+      "region": "싱가포르",
+      "overseas": true,
+      "theme": "사진 명소",
+      "places": [
+        {
+          "name": "마리나 베이 샌즈",
+          "lat": 1.2837574999999999,
+          "lng": 103.8591065,
+          "addr": "10 Bayfront Ave, Singapore 018956",
+          "area": "",
+          "country": "sg"
+        },
+        {
+          "name": "가든스 바이 더 베이",
+          "lat": 1.2815683,
+          "lng": 103.8636132,
+          "addr": "18 Marina Gardens Dr, 싱가포르 018953",
+          "area": "",
+          "country": "sg"
+        },
+        {
+          "name": "클락 키",
+          "lat": 1.2906024,
+          "lng": 103.84647419999999,
+          "addr": "3 River Valley Rd, 싱가포르 179024",
+          "area": "",
+          "country": "sg"
+        },
+        {
+          "name": "차이나타운",
+          "lat": 1.2814942,
+          "lng": 103.8448202,
+          "addr": "Chinatown, 싱가포르",
+          "area": "",
+          "country": "sg"
+        }
+      ]
+    },
+    {
+      "id": "sample-090",
+      "source": "ai-sample",
+      "region": "오사카",
+      "overseas": true,
+      "theme": "사진 명소",
+      "places": [
+        {
+          "name": "신사이바시스지",
+          "lat": 34.6725086,
+          "lng": 135.5013657,
+          "addr": "1-chōme-6-6 Shinsaibashisuji, Chuo Ward, Osaka, 542-0085 일본",
+          "area": "Chuo Ward",
+          "country": "jp"
+        },
+        {
+          "name": "도톤보리",
+          "lat": 34.6687234,
+          "lng": 135.5012971,
+          "addr": "일본 〒542-0071 오사카부 오사카시 주오구 도톤보리 1 조메−9",
+          "area": "주오구",
+          "country": "jp"
+        },
+        {
+          "name": "호젠지 요코초",
+          "lat": 34.6681187,
+          "lng": 135.50261039999998,
+          "addr": "1 Chome-1 Namba, Chuo Ward, Osaka, 542-0076 일본",
+          "area": "Chuo Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-091",
+      "source": "ai-sample",
+      "region": "런던",
+      "overseas": true,
+      "theme": "데이트",
+      "places": [
+        {
+          "name": "웨스트민스터 사원",
+          "lat": 51.4993695,
+          "lng": -0.1272993,
+          "addr": "Dean's Yard, London SW1P 3PA 영국",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "버킹엄 궁전",
+          "lat": 51.501363999999995,
+          "lng": -0.14189,
+          "addr": "영국 SW1A 1AA 런던",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "트래펄가 광장",
+          "lat": 51.508039,
+          "lng": -0.128069,
+          "addr": "Trafalgar Sq, London WC2N 5DS 영국",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "빅벤",
+          "lat": 51.500729199999995,
+          "lng": -0.12462540000000001,
+          "addr": "영국 SW1A 0AA 런던",
+          "area": "",
+          "country": "gb"
+        },
+        {
+          "name": "런던 아이",
+          "lat": 51.5031864,
+          "lng": -0.11951919999999999,
+          "addr": "Riverside Building, County Hall, Westminster Bridge Rd, London SE1 7PB 영국",
+          "area": "",
+          "country": "gb"
+        }
+      ]
+    },
+    {
+      "id": "sample-092",
+      "source": "ai-sample",
+      "region": "바르셀로나",
+      "overseas": true,
+      "theme": "데이트",
+      "places": [
+        {
+          "name": "구엘 공원",
+          "lat": 41.4144948,
+          "lng": 2.1526945,
+          "addr": "스페인 08024 바르셀로나 Gràcia",
+          "area": "Gràcia",
+          "country": "es"
+        },
+        {
+          "name": "스페인 광장",
+          "lat": 41.3750289,
+          "lng": 2.1491173,
+          "addr": "Plaça d'Espanya, Sants-Montjuïc, 08004 Barcelona, 스페인",
+          "area": "Sants-Montjuïc",
+          "country": "es"
+        },
+        {
+          "name": "몬주익 성",
+          "lat": 41.362959,
+          "lng": 2.1650636,
+          "addr": "Ctra. de Montjuïc, 66, Sants-Montjuïc, 08038 Barcelona, 스페인",
+          "area": "Sants-Montjuïc",
+          "country": "es"
+        }
+      ]
+    },
+    {
+      "id": "sample-093",
+      "source": "ai-sample",
+      "region": "다낭",
+      "overseas": true,
+      "theme": "역사·문화",
+      "places": [
+        {
+          "name": "오행산",
+          "lat": 16.0037104,
+          "lng": 108.2631605,
+          "addr": "81 Huyền Trân Công Chúa, Hoà Hải, Ngũ Hành Sơn, Đà Nẵng 550000 베트남",
+          "area": "",
+          "country": "vn"
+        },
+        {
+          "name": "논느억 해변",
+          "lat": 15.995533499999999,
+          "lng": 108.2738648,
+          "addr": "Non Nuoc Beach, Ngu Hanh Son, Da Nang 550000 베트남",
+          "area": "Ngu Hanh Son",
+          "country": "vn"
+        }
+      ]
+    },
+    {
+      "id": "sample-094",
+      "source": "ai-sample",
+      "region": "교토",
+      "overseas": true,
+      "theme": "역사·문화",
+      "places": [
+        {
+          "name": "기요미즈데라",
+          "lat": 34.9946662,
+          "lng": 135.784661,
+          "addr": "1-chōme-294 Kiyomizu, Higashiyama Ward, Kyoto, 605-0862 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        },
+        {
+          "name": "니넨자카",
+          "lat": 34.9983989,
+          "lng": 135.7808431,
+          "addr": "Higashiyama Ward, Masuyacho, ２丁目-363-12 清水 東山区 京都市 京都府 605-0826 일본",
+          "area": "東山区",
+          "country": "jp"
+        },
+        {
+          "name": "기온",
+          "lat": 35.003781599999996,
+          "lng": 135.777245,
+          "addr": "Gion, Higashiyama Ward, Kyoto, 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-095",
+      "source": "ai-sample",
+      "region": "뉴욕",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "하이라인",
+          "lat": 40.747992499999995,
+          "lng": -74.0047649,
+          "addr": "미국 10011 뉴욕주 뉴욕",
+          "area": "맨해튼",
+          "country": "us"
+        },
+        {
+          "name": "그리니치 빌리지",
+          "lat": 40.7335719,
+          "lng": -74.0027418,
+          "addr": "미국 뉴욕주 뉴욕 그리니치 빌리지",
+          "area": "맨해튼",
+          "country": "us"
+        },
+        {
+          "name": "베슬",
+          "lat": 40.7538073,
+          "lng": -74.0021537,
+          "addr": "20 Hudson Yards, New York, NY 10001 미국",
+          "area": "Manhattan",
+          "country": "us"
+        }
+      ]
+    },
+    {
+      "id": "sample-096",
+      "source": "ai-sample",
+      "region": "부산",
+      "overseas": false,
+      "theme": "데이트",
+      "places": [
+        {
+          "name": "더베이101",
+          "lat": 35.156587,
+          "lng": 129.1520678,
+          "addr": "부산광역시 해운대구 동백로 52 더베이101",
+          "country": "kr"
+        },
+        {
+          "name": "해운대해수욕장",
+          "lat": 35.1581445,
+          "lng": 129.1583542,
+          "addr": "부산광역시 해운대구 우동",
+          "country": "kr"
+        },
+        {
+          "name": "해운대블루라인파크",
+          "lat": 35.1612408,
+          "lng": 129.1914108,
+          "addr": "부산광역시 해운대구 청사포로 116 청사포정거장",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-097",
+      "source": "ai-sample",
+      "region": "교토",
+      "overseas": true,
+      "theme": "야경",
+      "places": [
+        {
+          "name": "기요미즈데라",
+          "lat": 34.9946662,
+          "lng": 135.784661,
+          "addr": "1-chōme-294 Kiyomizu, Higashiyama Ward, Kyoto, 605-0862 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        },
+        {
+          "name": "니넨자카",
+          "lat": 34.9983989,
+          "lng": 135.7808431,
+          "addr": "Higashiyama Ward, Masuyacho, ２丁目-363-12 清水 東山区 京都市 京都府 605-0826 일본",
+          "area": "東山区",
+          "country": "jp"
+        },
+        {
+          "name": "기온",
+          "lat": 35.003781599999996,
+          "lng": 135.777245,
+          "addr": "Gion, Higashiyama Ward, Kyoto, 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        },
+        {
+          "name": "야사카 신사",
+          "lat": 35.0036559,
+          "lng": 135.7785534,
+          "addr": "625 Gionmachi Kitagawa, Higashiyama Ward, Kyoto, 605-0073 일본",
+          "area": "Higashiyama Ward",
+          "country": "jp"
+        },
+        {
+          "name": "철학의 길",
+          "lat": 35.0266194,
+          "lng": 135.795457,
+          "addr": "일본 〒606-8426 교토부 교토시 사쿄구 시시가타니 데라노마에초",
+          "area": "사쿄구",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-098",
+      "source": "ai-sample",
+      "region": "서울",
+      "overseas": false,
+      "theme": "맛집 탐방",
+      "places": [
+        {
+          "name": "성수동카페거리",
+          "lat": 37.5420511,
+          "lng": 127.0562509,
+          "addr": "서울특별시 성동구 성수이로 101-3 시범노점",
+          "country": "kr"
+        },
+        {
+          "name": "서울숲",
+          "lat": 37.5419644,
+          "lng": 127.0385663,
+          "addr": "서울특별시 성동구 뚝섬로 273",
+          "country": "kr"
+        },
+        {
+          "name": "카페서울숲 언더스탠드에비뉴점",
+          "lat": 37.5436228,
+          "lng": 127.0435859,
+          "addr": "서울특별시 성동구 왕십리로 63 1층",
+          "country": "kr"
+        },
+        {
+          "name": "뚝섬한강공원",
+          "lat": 37.5294517,
+          "lng": 127.0706769,
+          "addr": "서울특별시 광진구 자양동 704-1",
+          "country": "kr"
+        }
+      ]
+    },
+    {
+      "id": "sample-099",
+      "source": "ai-sample",
+      "region": "도쿄",
+      "overseas": true,
+      "theme": "카페 투어",
+      "places": [
+        {
+          "name": "황궁 히가시교엔",
+          "lat": 35.6867824,
+          "lng": 139.75714449999998,
+          "addr": "1-1 Chiyoda, Chiyoda City, Tokyo 100-8111 일본",
+          "area": "1",
+          "country": "jp"
+        },
+        {
+          "name": "도쿄역",
+          "lat": 35.681299599999996,
+          "lng": 139.76706579999998,
+          "addr": "일본 〒100-0005 도쿄도 지요다구 마루노우치 1 조메−9",
+          "area": "1 조메",
+          "country": "jp"
+        },
+        {
+          "name": "긴자",
+          "lat": 35.671222799999995,
+          "lng": 139.7664859,
+          "addr": "일본 〒104-0061 도쿄도 주오구 긴자",
+          "area": "긴자",
+          "country": "jp"
+        },
+        {
+          "name": "쓰키지 장외시장",
+          "lat": 35.6647703,
+          "lng": 139.7702515,
+          "addr": "일본 〒104-0045 Tokyo, Chuo City, Tsukiji, 4-chōme−16 および６丁目一部",
+          "area": "16",
+          "country": "jp"
+        }
+      ]
+    },
+    {
+      "id": "sample-100",
+      "source": "ai-sample",
+      "region": "도쿄",
+      "overseas": true,
+      "theme": "데이트",
+      "places": [
+        {
+          "name": "신주쿠 교엔",
+          "lat": 35.685176299999995,
+          "lng": 139.7100517,
+          "addr": "11 Naitōmachi, Shinjuku City, Tokyo 160-0014 일본",
+          "area": "Naitōmachi",
+          "country": "jp"
+        },
+        {
+          "name": "도쿄도청 전망대",
+          "lat": 35.6894807,
+          "lng": 139.6916863,
+          "addr": "2-chōme-8-1 Nishishinjuku, Shinjuku City, Tokyo 163-8001 일본",
+          "area": "8",
+          "country": "jp"
+        },
+        {
+          "name": "오모이데 요코초",
+          "lat": 35.692703699999996,
+          "lng": 139.6995778,
+          "addr": "1-chōme-2-2 Nishishinjuku, Shinjuku City, Tokyo 160-0023 일본",
+          "area": "2",
+          "country": "jp"
+        }
+      ]
+    }
+  ]
+}

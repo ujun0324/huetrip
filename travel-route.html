@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여행 경로 최적화</title>
+<script>
+  // 구글 지도 불러오기: 키는 HTML 에 적지 않고 서버(.env)에서 받아 온다
+  window.initMap = function () {
+    window._mapReady = true;
+    if (window._domReady) startApp();
+  };
+  (async function loadGoogleMaps() {
+    const fail = message => {
+      window._mapError = message;
+      window._mapReady = true; // 지도 없이라도 나머지 화면은 동작하게
+      if (window._domReady) startApp();
+    };
+    try {
+      const config = await fetch('/api/config').then(r => r.json());
+      if (!config.googleMapsKey) {
+        return fail('지도를 보려면 <b>.env</b> 에 <b>GOOGLE_MAPS_API_KEY</b> 를 넣고 서버를 다시 켜 주세요.');
+      }
+      if (config.googleMapId) window._googleMapId = config.googleMapId;
+      const script = document.createElement('script');
+      script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(config.googleMapsKey)
+        + '&v=weekly&libraries=marker&language=ko&region=KR&loading=async&callback=initMap';
+      script.async = true;
+      script.onerror = () => fail('구글 지도 스크립트를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.');
+      document.head.appendChild(script);
+    } catch (e) {
+      fail('서버에서 지도 설정을 받지 못했어요.');
+    }
+  })();
+  // 구글이 키 오류를 알려 주는 함수
+  window.gm_authFailure = function () {
+    const box = document.querySelector('.map-notice') || document.createElement('div');
+    box.className = 'map-notice';
+    box.innerHTML = '구글 지도 키가 거부됐어요. 구글 클라우드 콘솔에서 <b>Maps JavaScript API</b> 가 켜져 있는지, 결제 계정이 연결돼 있는지, 키의 API 제한사항에 Maps JavaScript API 가 들어 있는지 확인해 주세요.';
+    document.querySelector('.map-container')?.appendChild(box);
+  };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="start-screen" id="start-screen">
+  <div class="start-hero">
+  <div class="account-area start-account" data-account-area></div>
+  <div class="start-layout">
+    <section class="start-intro" aria-labelledby="start-title">
+      <div class="start-brand" role="img" aria-label="HUE"><svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="-20 -820 1980 880"><defs><linearGradient id="sbhw" gradientUnits="userSpaceOnUse" x1="725.0" y1="0" x2="1241.0" y2="0"><stop offset="0" stop-color="#0E9F6E"/><stop offset=".4" stop-color="#1A56DB"/><stop offset=".72" stop-color="#7E3AF2"/><stop offset="1" stop-color="#FF8800"/></linearGradient></defs><path d="M73 0V-730H233V-457Q254 -508 292 -536Q333 -565 395 -565H402Q493 -565 541.0 -500.5Q589 -436 589 -312V0H429V-322Q429 -367 402.5 -394.5Q376 -422 333 -422Q288 -422 260.5 -393.0Q233 -364 233 -316V0Z" fill="#1C1E4A"/><path d="M800.0 -459.0 V-258.0 A183.0 183.0 0 0 0 1166.0 -258.0 V-459.0" fill="none" stroke="url(#sbhw)" stroke-width="150" stroke-linecap="round"/><circle cx="800.0" cy="-499.0" r="80" fill="#0E9F6E" stroke="#FFFFFF" stroke-width="24"/><circle cx="1166.0" cy="-499.0" r="80" fill="#E02424" stroke="#FFFFFF" stroke-width="24"/><path d="M1628 19Q1558 19 1504.5 -5.0Q1451 -29 1415.5 -69.5Q1380 -110 1361.5 -160.5Q1343 -211 1343 -264V-284Q1343 -339 1361.5 -389.5Q1380 -440 1415.0 -480.0Q1450 -520 1502.5 -543.5Q1555 -567 1622 -567Q1710 -567 1770.5 -527.5Q1831 -488 1863.0 -424.5Q1895 -361 1895 -286V-232H1495Q1498 -208 1506 -188Q1520 -151 1550.0 -131.0Q1580 -111 1628 -111Q1672 -111 1700.0 -128.0Q1728 -145 1738 -170H1885Q1873 -115 1838.0 -72.0Q1803 -29 1750.0 -5.0Q1697 19 1628 19ZM1496 -323H1743Q1740 -346 1732 -365Q1718 -400 1690.5 -418.5Q1663 -437 1622 -437Q1580 -437 1551.0 -418.0Q1522 -399 1507 -363Q1500 -345 1496 -323Z" fill="#1C1E4A"/></svg></div>
+      <h1 class="start-title" id="start-title">들를 곳만 적으세요.<br>순서는 HUE가 정할게요.</h1>
+      <p class="start-desc">출발지와 도착지는 그대로 두고, 경유지를 가장 덜 돌아가는 순서로 바꿔 지도에 이어 드려요.</p>
+
+      <svg class="start-illust" viewBox="0 0 440 250" preserveAspectRatio="xMinYMid meet" role="img" aria-label="출발지에서 도착지까지 색이 이어지는 경로 그림">
+        <defs>
+          <linearGradient id="hue-route" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#13A57B"/>
+            <stop offset=".3" stop-color="#3D49E0"/>
+            <stop offset=".55" stop-color="#8B5CF6"/>
+            <stop offset=".8" stop-color="#F08C00"/>
+            <stop offset="1" stop-color="#E5484D"/>
+          </linearGradient>
+        </defs>
+        <path class="illust-ghost" d="M30 200 C 80 200, 90 70, 150 80 S 220 190, 270 160 S 330 40, 410 60"/>
+        <path class="illust-route" d="M30 200 C 80 200, 90 70, 150 80 S 220 190, 270 160 S 330 40, 410 60" stroke="url(#hue-route)"/>
+        <g class="illust-stop" style="--d:0s"><circle cx="30" cy="200" r="11" fill="#13A57B"/><text x="30" y="204">S</text><text class="illust-label" x="30" y="232">숙소</text></g>
+        <g class="illust-stop" style="--d:.35s"><circle cx="150" cy="80" r="11" fill="#3D49E0"/><text x="150" y="84">1</text><text class="illust-label" x="150" y="56">카페</text></g>
+        <g class="illust-stop" style="--d:.7s"><circle cx="270" cy="160" r="11" fill="#8B5CF6"/><text x="270" y="164">2</text><text class="illust-label" x="270" y="192">미술관</text></g>
+        <g class="illust-stop" style="--d:1.05s"><circle cx="340" cy="78" r="11" fill="#F08C00"/><text x="340" y="82">3</text><text class="illust-label" x="340" y="54">시장</text></g>
+        <g class="illust-stop" style="--d:1.4s"><circle cx="410" cy="60" r="11" fill="#E5484D"/><text x="410" y="64">E</text><text class="illust-label" x="410" y="92">역</text></g>
+      </svg>
+    </section>
+
+    <section class="start-card" aria-label="경로 입력">
+      <div class="start-card-head">
+        <h2 class="start-card-title">어디를 들르나요?</h2>
+        <p class="start-card-hint">경유지는 생각나는 순서대로 적어도 괜찮아요.</p>
+      </div>
+      <div class="start-place-list" id="start-place-list"></div>
+      <label class="roundtrip-toggle start-roundtrip">
+        <input type="checkbox" data-roundtrip-toggle onchange="setRoundTrip(this.checked)">
+        <span class="toggle-track" aria-hidden="true"></span>
+        출발지로 돌아오기 (왕복)
+      </label>
+
+      <div class="start-modes" role="radiogroup" aria-label="이동수단">
+        <button type="button" class="start-mode active" data-mode="car" role="radio" aria-checked="true" onclick="setMode('car')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="8" width="20" height="9" rx="2"/><path d="M5 8l2-4h10l2 4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+          자동차
+        </button>
+        <button type="button" class="start-mode" data-mode="transit" role="radio" aria-checked="false" onclick="setMode('transit')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M8 19l-2 2M16 19l2 2"/><circle cx="8.5" cy="15" r="1"/><circle cx="15.5" cy="15" r="1"/></svg>
+          대중교통
+        </button>
+        <button type="button" class="start-mode" data-mode="walk" role="radio" aria-checked="false" onclick="setMode('walk')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="4" r="1.5"/><path d="M9 8l1 4-3 9M15 8l-1 4 3 9M9 12h6"/></svg>
+          도보
+        </button>
+      </div>
+
+      <button class="start-action" type="button" onclick="submitStartRoute()">최적 순서 찾기</button>
+    </section>
+  </div>
+  <button class="scroll-cue" type="button" onclick="scrollStartStory()">
+    어떻게 순서를 정하나요?
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  </div>
+
+  <section class="popular" id="popular-section" aria-labelledby="popular-title" hidden>
+    <div class="popular-head">
+      <h2 id="popular-title">사람들이 많이 다녀온 코스</h2>
+      <p id="popular-meta">여행 기록을 분석하는 중이에요.</p>
+    </div>
+    <div class="popular-grid" id="popular-list"></div>
+  </section>
+
+  <section class="story" id="story" aria-label="HUE 사용 방법">
+    <div class="story-visual" aria-hidden="true">
+      <div class="story-stage" id="story-stage" data-state="1" data-typed="0">
+        <svg class="story-svg" viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="story-hue" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#0E9F6E"/><stop offset=".35" stop-color="#1A56DB"/>
+              <stop offset=".65" stop-color="#7E3AF2"/><stop offset="1" stop-color="#E02424"/>
+            </linearGradient>
+          </defs>
+          <polyline class="story-path tangled" pathLength="1" points="40,210 300,190 120,60 220,110 400,50"/>
+          <polyline class="story-path solved" pathLength="1" points="40,210 120,60 220,110 300,190 400,50" stroke="url(#story-hue)"/>
+          <g class="story-dot"><circle cx="40" cy="210" r="13" fill="#0E9F6E"/><text x="40" y="215">S</text>
+            <text class="story-label lbl-kr" x="40" y="244">숙소</text><text class="story-label lbl-jp" x="40" y="244">호텔</text></g>
+          <g class="story-dot mid d-2"><circle cx="120" cy="60" r="13" fill="#1A56DB"/><text class="n-tangled" x="120" y="65">2</text><text class="n-solved" x="120" y="65">1</text>
+            <text class="story-label lbl-kr" x="120" y="34">카페</text><text class="story-label lbl-jp" x="120" y="34">아사쿠사</text></g>
+          <g class="story-dot mid d-3"><circle cx="220" cy="110" r="13" fill="#7E3AF2"/><text class="n-tangled" x="220" y="115">3</text><text class="n-solved" x="220" y="115">2</text>
+            <text class="story-label lbl-kr" x="220" y="144">미술관</text><text class="story-label lbl-jp" x="220" y="144">우에노 공원</text></g>
+          <g class="story-dot mid d-1"><circle cx="300" cy="190" r="13" fill="#FF8800"/><text class="n-tangled" x="300" y="195">1</text><text class="n-solved" x="300" y="195">3</text>
+            <text class="story-label lbl-kr" x="300" y="224">시장</text><text class="story-label lbl-jp" x="300" y="224">츠키지 시장</text></g>
+          <g class="story-dot"><circle cx="400" cy="50" r="13" fill="#E02424"/><text x="400" y="55">E</text>
+            <text class="story-label lbl-kr" x="400" y="84">역</text><text class="story-label lbl-jp" x="400" y="84">시부야</text></g>
+        </svg>
+        <div class="story-caption">
+          <span class="cap-1">떠오르는 순서대로 적어도 괜찮아요</span>
+          <span class="cap-2">HUE가 정리한 순서: 덜 돌아가요</span>
+          <span class="cap-3">세 가지 이동수단을 한 번에 비교해요</span>
+          <span class="cap-4">해외 여행도 똑같이, 현지 교통으로</span>
+        </div>
+        <div class="story-panel">
+          <div class="panel panel-1">
+            <div class="type-box"><span class="type-text" id="type-text"></span><span class="type-caret"></span></div>
+            <div class="type-chips" id="type-chips"></div>
+          </div>
+          <div class="panel panel-2">
+            <div class="order-row"><span class="order-label">입력한 순서</span><span class="order-chips muted-chips"><i>시장</i><i>카페</i><i>미술관</i></span></div>
+            <div class="order-row"><span class="order-label">HUE 순서</span><span class="order-chips"><i style="--c:#1A56DB">카페</i><i style="--c:#7E3AF2">미술관</i><i style="--c:#FF8800">시장</i></span></div>
+          </div>
+          <div class="panel panel-3 story-modes">
+            <span class="story-mode">자동차</span>
+            <span class="story-mode best">대중교통 <b>가장 빠름</b></span>
+            <span class="story-mode">도보</span>
+          </div>
+          <div class="panel panel-4 story-regions">
+            <div class="region-card"><b>국내</b><span>카카오·네이버 길찾기</span><small>대중교통은 평균 소요시간</small></div>
+            <div class="region-card abroad"><b>해외</b><span>구글 지도 길찾기</span><small>지하철·버스 현지 시간표</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ol class="story-steps">
+      <li class="story-step" data-step="1">
+        <span class="story-num">1</span>
+        <h3>생각나는 대로 적으세요</h3>
+        <p>가고 싶은 곳을 순서 상관없이 넣으면 돼요. 출발지와 도착지만 정해 주세요.</p>
+      </li>
+      <li class="story-step" data-step="2">
+        <span class="story-num">2</span>
+        <h3>HUE가 순서를 다시 짜요</h3>
+        <p>경유지가 8곳 이하면 가능한 순서를 전부 비교하고, 그보다 많으면 꼬인 구간을 하나씩 풀어서 가장 덜 돌아가는 순서를 찾아요.</p>
+      </li>
+      <li class="story-step" data-step="3">
+        <span class="story-num">3</span>
+        <h3>어떻게 갈지도 골라 드려요</h3>
+        <p>자동차, 대중교통, 도보 소요시간을 함께 계산해서 가장 빠른 방법을 알려 드려요. 대중교통은 노선과 환승, 요금까지 보여줘요.</p>
+      </li>
+      <li class="story-step" data-step="4">
+        <span class="story-num">4</span>
+        <h3>해외에서도 그대로 돼요</h3>
+        <p>도쿄, 파리처럼 해외 장소를 넣으면 구글 지도로 현지 지하철·버스 시간표에 맞춘 경로를 찾아요. 노선색과 출발 시각, 현지 요금까지 보여줘요. 국내는 카카오·네이버로 더 정확하게 찾아요.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="story-end">
+    <h2>이제 들를 곳을 적어 보세요</h2>
+    <button class="start-action story-end-btn" type="button" onclick="scrollStartTop()">경로 만들기 시작</button>
+  </section>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">
+    <span class="topbar-wordmark" role="img" aria-label="HUE"><svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="-20 -820 1980 880"><defs><linearGradient id="tbhw" gradientUnits="userSpaceOnUse" x1="725.0" y1="0" x2="1241.0" y2="0"><stop offset="0" stop-color="#0E9F6E"/><stop offset=".4" stop-color="#1A56DB"/><stop offset=".72" stop-color="#7E3AF2"/><stop offset="1" stop-color="#FF8800"/></linearGradient></defs><path d="M73 0V-730H233V-457Q254 -508 292 -536Q333 -565 395 -565H402Q493 -565 541.0 -500.5Q589 -436 589 -312V0H429V-322Q429 -367 402.5 -394.5Q376 -422 333 -422Q288 -422 260.5 -393.0Q233 -364 233 -316V0Z" fill="#1C1E4A"/><path d="M800.0 -459.0 V-258.0 A183.0 183.0 0 0 0 1166.0 -258.0 V-459.0" fill="none" stroke="url(#tbhw)" stroke-width="150" stroke-linecap="round"/><circle cx="800.0" cy="-499.0" r="80" fill="#0E9F6E" stroke="#FFFFFF" stroke-width="24"/><circle cx="1166.0" cy="-499.0" r="80" fill="#E02424" stroke="#FFFFFF" stroke-width="24"/><path d="M1628 19Q1558 19 1504.5 -5.0Q1451 -29 1415.5 -69.5Q1380 -110 1361.5 -160.5Q1343 -211 1343 -264V-284Q1343 -339 1361.5 -389.5Q1380 -440 1415.0 -480.0Q1450 -520 1502.5 -543.5Q1555 -567 1622 -567Q1710 -567 1770.5 -527.5Q1831 -488 1863.0 -424.5Q1895 -361 1895 -286V-232H1495Q1498 -208 1506 -188Q1520 -151 1550.0 -131.0Q1580 -111 1628 -111Q1672 -111 1700.0 -128.0Q1728 -145 1738 -170H1885Q1873 -115 1838.0 -72.0Q1803 -29 1750.0 -5.0Q1697 19 1628 19ZM1496 -323H1743Q1740 -346 1732 -365Q1718 -400 1690.5 -418.5Q1663 -437 1622 -437Q1580 -437 1551.0 -418.0Q1522 -399 1507 -363Q1500 -345 1496 -323Z" fill="#1C1E4A"/></svg></span>
+    <span class="topbar-sub">여행 경로 최적화</span>
+  </div>
+
+  <div class="transport-tabs">
+    <button class="t-tab active" data-mode="car" onclick="setMode('car')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="8" width="20" height="9" rx="2"/>
+        <path d="M5 8l2-4h10l2 4"/>
+        <circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>
+      </svg>
+      자동차
+    </button>
+    <button class="t-tab" data-mode="transit" onclick="setMode('transit')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="4" y="3" width="16" height="16" rx="2"/>
+        <path d="M4 11h16M8 19l-2 2M16 19l2 2"/>
+        <circle cx="8.5" cy="15" r="1"/><circle cx="15.5" cy="15" r="1"/>
+      </svg>
+      대중교통
+    </button>
+    <button class="t-tab" data-mode="walk" onclick="setMode('walk')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="4" r="1.5"/>
+        <path d="M9 8l1 4-3 9M15 8l-1 4 3 9M9 12h6"/>
+      </svg>
+      도보
+    </button>
+  </div>
+  <div class="export-buttons">
+    <button class="export-btn reco-open-btn" type="button" onclick="openRecoModal()" title="추천 코스" aria-label="추천 코스">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.4 7 18.2l1.2-5.6L4 8.8l5.6-.6z"/></svg>
+      <span class="btn-label">추천 코스</span>
+    </button>
+    <button class="export-btn share-btn" type="button" onclick="copyShareLink()" title="링크 복사" aria-label="링크 복사">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>
+      <span class="btn-label">링크 복사</span>
+    </button>
+    <button class="export-btn file-btn" type="button" onclick="exportRouteExcel()" title="Excel 저장" aria-label="Excel 저장">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></svg>
+      <span class="btn-label">Excel 저장</span>
+    </button>
+    <button class="export-btn file-btn" type="button" onclick="exportRoutePdf()" title="PDF 저장" aria-label="PDF 저장">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+      <span class="btn-label">PDF 저장</span>
+    </button>
+    <div class="account-area topbar-account" data-account-area></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="input-section">
+      <div class="place-list" id="place-list"></div>
+      <label class="roundtrip-toggle">
+        <input type="checkbox" data-roundtrip-toggle onchange="setRoundTrip(this.checked)">
+        <span class="toggle-track" aria-hidden="true"></span>
+        출발지로 돌아오기 (왕복)
+      </label>
+      <div class="btn-row">
+        <button class="search-btn" id="search-btn" onclick="optimizeRoute()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+          </svg>
+          최적 경로 탐색
+        </button>
+      </div>
+    </div>
+
+    <div class="route-result" id="route-result">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <p>장소를 입력하고<br>최적 경로를 탐색하세요</p>
+      </div>
+    </div>
+
+    <div class="summary" id="summary" style="display:none;">
+      <div class="summary-card">
+        <div class="summary-label">총 거리</div>
+        <div class="summary-value" id="total-dist">-</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">이동 시간</div>
+        <div class="summary-value" id="total-time">-</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">머무는 시간 포함</div>
+        <div class="summary-value" id="total-trip">-</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="map-container">
+    <div id="map"></div>
+    <div class="map-zoom-controls" aria-label="지도 확대 축소">
+      <button class="map-control-btn" type="button" onclick="zoomMap(1)" aria-label="지도 확대" title="확대">+</button>
+      <button class="map-control-btn" type="button" onclick="zoomMap(-1)" aria-label="지도 축소" title="축소">-</button>
+    </div>
+    <button class="fit-route-btn" type="button" onclick="fitFullRoute()" aria-label="전체 경로 보기">전체 경로</button>
+    <div class="loading-overlay" id="loading" role="status" aria-live="polite">
+      <div class="loading-card">
+        <ol class="loading-steps">
+          <li data-step="resolve"><span class="lstep-dot"></span>장소 확인</li>
+          <li data-step="order"><span class="lstep-dot"></span>순서 계산</li>
+          <li data-step="route"><span class="lstep-dot"></span>경로 조회</li>
+        </ol>
+        <div class="loading-bar"><span id="loading-bar-fill"></span></div>
+        <div class="loading-text" id="loading-text">경로 계산 중...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="route-confirm-overlay" id="airport-confirm" role="dialog" aria-modal="true">
+  <div class="route-confirm-dialog">
+    <div class="route-confirm-message" id="airport-confirm-message"></div>
+    <div class="route-confirm-actions">
+      <button class="route-confirm-btn primary" type="button" data-airport-confirm="yes">네</button>
+      <button class="route-confirm-btn" type="button" data-airport-confirm="no">아니요</button>
+    </div>
+  </div>
+</div>
+
+<!-- 로그인 / 회원가입 -->
+<div class="modal-overlay" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+  <form class="modal auth-modal" id="auth-form" onsubmit="submitAuth(event)">
+    <button type="button" class="modal-close" onclick="closeAuthModal()" aria-label="닫기">×</button>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" role="tab" class="auth-tab active" data-auth-tab="login" onclick="setAuthTab('login')">로그인</button>
+      <button type="button" role="tab" class="auth-tab" data-auth-tab="register" onclick="setAuthTab('register')">회원가입</button>
+    </div>
+    <h2 class="modal-title" id="auth-title">다시 오셨네요</h2>
+    <p class="modal-sub" id="auth-sub">로그인하면 내 여행 기록을 바탕으로 AI가 코스를 추천해 드려요.</p>
+    <label class="field">
+      <span>아이디</span>
+      <input id="auth-username" name="username" autocomplete="username" required minlength="2" maxlength="20">
+    </label>
+    <label class="field">
+      <span>비밀번호</span>
+      <input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="6">
+    </label>
+    <p class="auth-error" id="auth-error" role="alert"></p>
+    <button class="start-action" id="auth-submit" type="submit">로그인</button>
+    <p class="auth-note">계정 정보는 이 컴퓨터의 huetrip/data 폴더에만 저장돼요.</p>
+  </form>
+</div>
+
+<!-- 추천 코스 (AI 추천 / 인기 코스) -->
+<div class="modal-overlay" id="reco-modal" role="dialog" aria-modal="true" aria-labelledby="reco-title" hidden>
+  <div class="modal reco-modal">
+    <button type="button" class="modal-close" onclick="closeRecoModal()" aria-label="닫기">×</button>
+    <h2 class="modal-title" id="reco-title">추천 코스</h2>
+    <div class="reco-tabs" role="tablist">
+      <button type="button" role="tab" class="reco-tab active" data-reco-tab="ai" onclick="setRecoTab('ai')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+        AI 맞춤 추천
+      </button>
+      <button type="button" role="tab" class="reco-tab" data-reco-tab="mine" onclick="setRecoTab('mine')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+        내 여행
+      </button>
+      <button type="button" role="tab" class="reco-tab" data-reco-tab="popular" onclick="setRecoTab('popular')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        많이 간 코스
+      </button>
+    </div>
+    <div class="reco-body" id="reco-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
