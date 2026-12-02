@@ -416,6 +416,7 @@ function createPlaceFromStartItem(item, id, type) {
     place.addr = item.place.address || '';
     place.name = item.place.title || item.place.value;
     place.countryCode = item.place.countryCode || '';
+    place.placeId = item.place.placeId || '';
   }
 
   return place;
@@ -499,6 +500,7 @@ function updatePlace(id, value) {
   p.addr = '';
   p.name = '';
   p.countryCode = '';
+  p.placeId = '';
   removePlaceMarker(id);
 }
 
@@ -646,7 +648,8 @@ function localItemToPlace(item, fallback) {
     address,
     lat,
     lng,
-    countryCode: String(item.countryCode || '').toLowerCase()
+    countryCode: String(item.countryCode || '').toLowerCase(),
+    placeId: String(item.placeId || '')
   };
 }
 
@@ -673,6 +676,7 @@ function setPlaceLocation(id, place) {
   p.addr = place.address || '';
   p.name = place.title || place.value;
   p.countryCode = place.countryCode || '';
+  p.placeId = place.placeId || '';
 
   if (Number.isFinite(p.lat) && Number.isFinite(p.lng)) {
     renderPlaceMarker(p);
@@ -924,9 +928,46 @@ function isDomesticSegment(from, to) {
   return isInKorea(from) && isInKorea(to);
 }
 
-function googleMapsDirectionsUrl(from, to, mode) {
+// 구글 지도 링크에 넘길 장소: 좌표만 넘기면 구글이 근처 건물 주소로 바꿔 보여줘서
+// 이름이 엉뚱하게 뜨므로, 구글 place ID가 있으면 이름+ID, 없으면 이름+주소를 넘긴다.
+function googlePlaceText(p, withId = !!p.placeId) {
+  const name = String(p.name || p.value || '').trim();
+  const addr = String(p.addr || '').trim();
+  if (withId && name) return name;
+  if (name && addr) return addr.includes(name) ? addr : `${name}, ${addr}`;
+  return `${p.lat},${p.lng}`;
+}
+
+function googleMapsDirectionsUrl(from, to, mode, mids = []) {
   const travelmode = { car: 'driving', transit: 'transit', walk: 'walking' }[mode] || 'transit';
-  return `https://www.google.com/maps/dir/?api=1&origin=${from.lat},${from.lng}&destination=${to.lat},${to.lng}&travelmode=${travelmode}`;
+  const q = new URLSearchParams({ api: '1' });
+  q.set('origin', googlePlaceText(from));
+  if (from.placeId) q.set('origin_place_id', from.placeId);
+  q.set('destination', googlePlaceText(to));
+  if (to.placeId) q.set('destination_place_id', to.placeId);
+  if (mids.length) {
+    // place ID는 모든 경유지에 있을 때만 넘긴다 (개수가 경유지와 같아야 함). 아니면 이름+주소로
+    const allIds = mids.every(p => p.placeId);
+    q.set('waypoints', mids.map(p => googlePlaceText(p, allIds)).join('|'));
+    if (allIds) q.set('waypoint_place_ids', mids.map(p => p.placeId).join('|'));
+  }
+  q.set('travelmode', travelmode);
+  return `https://www.google.com/maps/dir/?${q.toString().replace(/\+/g, '%20')}`;
+}
+
+// 국내 구간은 구글 지도에서 자동차·도보 길찾기가 안 되므로 카카오맵으로 연결한다.
+// 형식: https://map.kakao.com/link/by/{car|walk|traffic}/이름,위도,경도/... (경유지는 최대 5곳, 대중교통은 경유지 없음)
+function kakaoMapDirectionsUrl(points, mode) {
+  const by = { car: 'car', transit: 'traffic', walk: 'walk' }[mode] || 'car';
+  const label = p => String(p.name || p.value || '장소').replace(/[,/]/g, ' ').trim() || '장소';
+  const path = points.map(p => `${encodeURIComponent(label(p))},${p.lat},${p.lng}`).join('/');
+  return `https://map.kakao.com/link/by/${by}/${path}`;
+}
+
+function segmentNavigationUrl(from, to, mode) {
+  return isDomesticSegment(from, to)
+    ? kakaoMapDirectionsUrl([from, to], mode)
+    : googleMapsDirectionsUrl(from, to, mode);
 }
 
 async function getGoogleSegment(from, to, mode, options = {}) {
@@ -1444,6 +1485,7 @@ function airportPlaceFromResult(airport) {
     addr: airport.address || '',
     name: airport.title,
     countryCode: airport.countryCode || '',
+    placeId: airport.placeId || '',
     isAirport: true
   };
 }
@@ -1482,7 +1524,8 @@ async function ensurePlaceResolved(place, query) {
       lng: place.lng,
       name: place.name || query,
       addr: place.addr || '',
-      countryCode: place.countryCode || ''
+      countryCode: place.countryCode || '',
+      placeId: place.placeId || ''
     };
   }
 
@@ -1504,7 +1547,8 @@ async function ensurePlaceResolved(place, query) {
     lng: resolved.lng,
     name: resolved.title,
     addr: resolved.address,
-    countryCode: resolved.countryCode || ''
+    countryCode: resolved.countryCode || '',
+    placeId: resolved.placeId || ''
   };
 }
 
@@ -1535,6 +1579,8 @@ function renderResult(ordered, segments, view = {}) {
     ? computeTimeline(ordered, segments, { endStay: view.day.endStay })
     : (dayPlan ? planTimeline() : computeTimeline(ordered, segments));
   const navUrl = fullRouteNavigationUrl(ordered);
+  const navKakao = navUrl.startsWith('https://map.kakao.com');
+  const navLabel = navKakao ? '카카오맵으로 길안내' : '구글 지도로 길안내';
   const titleText = dayIndex
     ? `${dayIndex}일차 일정`
     : `${MODE_LABEL[currentMode]} 기준 ${manualOrderKeys ? '직접 정한 순서' : '최적 순서'}`;
@@ -1542,8 +1588,8 @@ function renderResult(ordered, segments, view = {}) {
     ${dayTabsHtml()}
     <div class="result-title-row">
       <div class="result-title">${titleText}</div>
-      ${navUrl ? `<a class="nav-btn" href="${escapeAttr(navUrl)}" target="_blank" rel="noopener" title="구글 지도 앱/웹에서 이 경로로 길안내">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>구글 지도로 길안내</a>` : ''}
+      ${navUrl ? `<a class="nav-btn" href="${escapeAttr(navUrl)}" target="_blank" rel="noopener" title="${navKakao ? '카카오맵' : '구글 지도'} 앱/웹에서 이 경로로 길안내">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>${navLabel}</a>` : ''}
     </div>
     ${dayIndex ? '' : '<div class="mode-compare" id="mode-compare"></div>'}
     ${!dayIndex && manualOrderKeys ? manualOrderNoteHtml(segments) : ''}
@@ -1605,8 +1651,8 @@ function renderResult(ordered, segments, view = {}) {
         </svg>
         ${s.estimated ? '약 ' : ''}${formatTime(s.duration)} · ${formatDist(s.dist)}
         ${notes.length ? `<span class="seg-note">${notes.join(' · ')}</span>` : ''}
-        <a class="seg-nav" href="${escapeAttr(googleMapsDirectionsUrl(p, ordered[i + 1], currentMode))}" target="_blank" rel="noopener"
-          onclick="event.stopPropagation()" title="이 구간을 구글 지도에서 길안내">길안내</a>
+        <a class="seg-nav" href="${escapeAttr(segmentNavigationUrl(p, ordered[i + 1], currentMode))}" target="_blank" rel="noopener"
+          onclick="event.stopPropagation()" title="${isDomesticSegment(p, ordered[i + 1]) ? '이 구간을 카카오맵에서 길안내' : '이 구간을 구글 지도에서 길안내'}">길안내</a>
       </div>`;
       if (s.transitUnavailable) {
         html += `<div class="transit-detail transit-missing">
@@ -3317,7 +3363,7 @@ function copyStartToEnd() {
   if (!start || !end || start === end) return;
   Object.assign(end, {
     value: start.value, lat: start.lat, lng: start.lng,
-    addr: start.addr, name: start.name, countryCode: start.countryCode
+    addr: start.addr, name: start.name, countryCode: start.countryCode, placeId: start.placeId || ''
   });
   const input = document.querySelector(`input[data-id="${end.id}"]`);
   if (input) input.value = start.value;
@@ -3352,14 +3398,15 @@ document.addEventListener('input', event => {
   }
 });
 
-// 구글 지도 길안내 (전체 경로): 자동차·도보는 경유지 포함, 대중교통은 구글이 경유지를 지원하지 않아 구간별 링크만
+// 전체 경로 길안내: 자동차·도보는 경유지 포함, 대중교통은 경유지를 지원하지 않아 구간별 링크만
+// 국내 경로는 카카오맵(경유지 최대 5곳), 해외 경로는 구글 지도(경유지 최대 9곳)
 function fullRouteNavigationUrl(ordered) {
   if (currentMode === 'transit' || ordered.length < 2) return '';
-  const fmt = p => `${p.lat},${p.lng}`;
-  const mids = ordered.slice(1, -1).slice(0, 9).map(fmt).join('|');
-  const travelmode = currentMode === 'walk' ? 'walking' : 'driving';
-  return `https://www.google.com/maps/dir/?api=1&origin=${fmt(ordered[0])}&destination=${fmt(ordered[ordered.length - 1])}`
-    + (mids ? `&waypoints=${encodeURIComponent(mids)}` : '') + `&travelmode=${travelmode}`;
+  const mids = ordered.slice(1, -1);
+  if (ordered.every(p => isInKorea(p))) {
+    return mids.length <= 5 ? kakaoMapDirectionsUrl(ordered, currentMode) : '';
+  }
+  return googleMapsDirectionsUrl(ordered[0], ordered[ordered.length - 1], currentMode, mids.slice(0, 9));
 }
 
 // 내 여행: 로그인한 사용자가 만들었던 경로를 다시 불러오기
