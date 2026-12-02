@@ -339,6 +339,14 @@ function selectStartSuggestion(index, place) {
   if (input) input.value = place.value;
   hideStartSuggestions(index);
 
+  // 왕복이면 도착지 칸에도 고른 숙소 이름을 그대로 보여준다 (입력 중 글자가 남지 않게)
+  const lastIndex = startPlaces.length - 1;
+  if (index === 0 && roundTrip && lastIndex > 0) {
+    startPlaces[lastIndex].value = place.value;
+    const lastInput = document.getElementById(getStartInputId(lastIndex));
+    if (lastInput) lastInput.value = place.value;
+  }
+
   if (startPlaces[index].type === 'mid') {
     normalizeStartMidInputs(index + 1);
   }
