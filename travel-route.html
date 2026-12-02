@@ -56,9 +56,9 @@
     <section class="start-intro" aria-labelledby="start-title">
       <div class="start-brand" role="img" aria-label="HUE"><svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="-20 -820 1980 880"><defs><linearGradient id="sbhw" gradientUnits="userSpaceOnUse" x1="725.0" y1="0" x2="1241.0" y2="0"><stop offset="0" stop-color="#0E9F6E"/><stop offset=".4" stop-color="#1A56DB"/><stop offset=".72" stop-color="#7E3AF2"/><stop offset="1" stop-color="#FF8800"/></linearGradient></defs><path d="M73 0V-730H233V-457Q254 -508 292 -536Q333 -565 395 -565H402Q493 -565 541.0 -500.5Q589 -436 589 -312V0H429V-322Q429 -367 402.5 -394.5Q376 -422 333 -422Q288 -422 260.5 -393.0Q233 -364 233 -316V0Z" fill="#1C1E4A"/><path d="M800.0 -459.0 V-258.0 A183.0 183.0 0 0 0 1166.0 -258.0 V-459.0" fill="none" stroke="url(#sbhw)" stroke-width="150" stroke-linecap="round"/><circle cx="800.0" cy="-499.0" r="80" fill="#0E9F6E" stroke="#FFFFFF" stroke-width="24"/><circle cx="1166.0" cy="-499.0" r="80" fill="#E02424" stroke="#FFFFFF" stroke-width="24"/><path d="M1628 19Q1558 19 1504.5 -5.0Q1451 -29 1415.5 -69.5Q1380 -110 1361.5 -160.5Q1343 -211 1343 -264V-284Q1343 -339 1361.5 -389.5Q1380 -440 1415.0 -480.0Q1450 -520 1502.5 -543.5Q1555 -567 1622 -567Q1710 -567 1770.5 -527.5Q1831 -488 1863.0 -424.5Q1895 -361 1895 -286V-232H1495Q1498 -208 1506 -188Q1520 -151 1550.0 -131.0Q1580 -111 1628 -111Q1672 -111 1700.0 -128.0Q1728 -145 1738 -170H1885Q1873 -115 1838.0 -72.0Q1803 -29 1750.0 -5.0Q1697 19 1628 19ZM1496 -323H1743Q1740 -346 1732 -365Q1718 -400 1690.5 -418.5Q1663 -437 1622 -437Q1580 -437 1551.0 -418.0Q1522 -399 1507 -363Q1500 -345 1496 -323Z" fill="#1C1E4A"/></svg></div>
       <h1 class="start-title" id="start-title">들를 곳만 적으세요.<br>순서는 HUE가 정할게요.</h1>
-      <p class="start-desc">출발지와 도착지는 그대로 두고, 경유지를 가장 덜 돌아가는 순서로 바꿔 지도에 이어 드려요.</p>
+      <p class="start-desc">숙소와 도착지는 그대로 두고, 경유지를 가장 덜 돌아가는 순서로 바꿔 지도에 이어 드려요. 여러 날 일정도 매일 숙소에서 출발해요.</p>
 
-      <svg class="start-illust" viewBox="0 0 440 250" preserveAspectRatio="xMinYMid meet" role="img" aria-label="출발지에서 도착지까지 색이 이어지는 경로 그림">
+      <svg class="start-illust" viewBox="0 0 440 250" preserveAspectRatio="xMinYMid meet" role="img" aria-label="숙소에서 도착지까지 색이 이어지는 경로 그림">
         <defs>
           <linearGradient id="hue-route" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stop-color="#13A57B"/>
@@ -87,7 +87,7 @@
       <label class="roundtrip-toggle start-roundtrip">
         <input type="checkbox" data-roundtrip-toggle onchange="setRoundTrip(this.checked)">
         <span class="toggle-track" aria-hidden="true"></span>
-        출발지로 돌아오기 (왕복)
+        숙소로 돌아오기 (왕복)
       </label>
 
       <div class="start-modes" role="radiogroup" aria-label="이동수단">
@@ -177,7 +177,7 @@
       <li class="story-step" data-step="1">
         <span class="story-num">1</span>
         <h3>생각나는 대로 적으세요</h3>
-        <p>가고 싶은 곳을 순서 상관없이 넣으면 돼요. 출발지와 도착지만 정해 주세요.</p>
+        <p>가고 싶은 곳을 순서 상관없이 넣으면 돼요. 숙소와 도착지만 정해 주세요.</p>
       </li>
       <li class="story-step" data-step="2">
         <span class="story-num">2</span>
@@ -265,7 +265,7 @@
       <label class="roundtrip-toggle">
         <input type="checkbox" data-roundtrip-toggle onchange="setRoundTrip(this.checked)">
         <span class="toggle-track" aria-hidden="true"></span>
-        출발지로 돌아오기 (왕복)
+        숙소로 돌아오기 (왕복)
       </label>
       <div class="btn-row">
         <button class="search-btn" id="search-btn" onclick="optimizeRoute()">

@@ -2,7 +2,7 @@
 const PIN_COLORS = ['#0E9F6E','#1A56DB','#7E3AF2','#FF8800','#E02424','#0EA5E9','#D97706','#059669'];
 const MODE_SPEED = { car: 60, transit: 30, walk: 5 };
 const MODE_LABEL = { car: '자동차', transit: '대중교통', walk: '도보' };
-const START_FIELD_LABEL = { start: '출발지', mid: '경유지', end: '도착지' };
+const START_FIELD_LABEL = { start: '숙소', mid: '경유지', end: '도착지' };
 const SUGGESTION_DELAY_MS = 120;
 const AUTOCOMPLETE_NONCE = Math.random().toString(36).slice(2);
 
@@ -192,7 +192,7 @@ function renderStartPlaceList(focusIndex = null) {
     row.className = 'start-place-row';
     const midCount = startPlaces.slice(0, index + 1).filter(p => p.type === 'mid').length;
     const label = place.type === 'mid' ? `경유지 ${midCount}` : START_FIELD_LABEL[place.type];
-    const placeholder = place.type === 'start' ? '출발지 검색'
+    const placeholder = place.type === 'start' ? '숙소 검색'
       : place.type === 'end' ? '도착지 검색'
       : '들를 곳 검색';
     const color = startDotColor(place, index);
@@ -206,7 +206,7 @@ function renderStartPlaceList(focusIndex = null) {
       <label class="start-label" for="${inputId}">${label}</label>
       <div class="start-input-wrap">
         <input class="start-input" id="${inputId}" type="text"
-          name="hue-start-${AUTOCOMPLETE_NONCE}-${index}" value="${escapeAttr(place.value)}" placeholder="${place.type === 'end' && roundTrip ? '출발지로 돌아와요' : placeholder}"
+          name="hue-start-${AUTOCOMPLETE_NONCE}-${index}" value="${escapeAttr(place.value)}" placeholder="${place.type === 'end' && roundTrip ? '숙소로 돌아와요' : placeholder}"
           ${place.type === 'end' && roundTrip ? 'readonly tabindex="-1"' : ''}
           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
           data-lpignore="true" data-form-type="other"
@@ -218,7 +218,7 @@ function renderStartPlaceList(focusIndex = null) {
           onblur="hideStartSuggestionsSoon(${index})"
           onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitStartRoute(); }"
         >
-        ${place.type === 'start' ? `<button type="button" class="locate-btn" onclick="useCurrentLocationAsStart(this)" aria-label="현재 위치를 출발지로" title="현재 위치를 출발지로">
+        ${place.type === 'start' ? `<button type="button" class="locate-btn" onclick="useCurrentLocationAsStart(this)" aria-label="현재 위치를 숙소로" title="현재 위치를 숙발지로">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
         </button>` : ''}
         <div class="suggestions" id="start-suggestions-${index}"></div>
@@ -387,7 +387,7 @@ function submitStartRoute() {
   const midItems = startPlaces.slice(1, -1).filter(p => p.value.trim());
 
   if (!startValue || !endValue) {
-    return showToast('출발지와 도착지를 입력해주세요.');
+    return showToast('숙소와 도착지를 입력해주세요.');
   }
 
   idCounter = 3;
@@ -445,7 +445,7 @@ function renderPlaceList() {
 
     const dotColor = isStart ? '#0E9F6E' : isEnd ? '#E02424' : PIN_COLORS[idx % PIN_COLORS.length];
     const dotLabel = isStart ? 'S' : isEnd ? 'E' : idx;
-    const placeholder = isStart ? '출발지' : isEnd ? '도착지' : `경유지 ${idx}`;
+    const placeholder = isStart ? '숙소' : isEnd ? '도착지' : `경유지 ${idx}`;
     const inputClass = isStart ? 'start' : isEnd ? 'end' : '';
 
     const row = document.createElement('div');
@@ -467,7 +467,7 @@ function renderPlaceList() {
           onfocus="handlePlaceInput(${p.id}, this.value)"
           onblur="hideSuggestionsSoon(${p.id})"
           onkeydown="if(event.key==='Enter'){ event.preventDefault(); resolveTypedPlace(${p.id}, this.value); }"
-          ${isEnd && roundTrip ? 'readonly title="출발지로 돌아오는 왕복 코스예요"' : ''}
+          ${isEnd && roundTrip ? 'readonly title="숙소로 돌아오는 왕복 코스예요"' : ''}
         >
         <div class="suggestions" id="suggestions-${p.id}"></div>
       </div>
@@ -768,7 +768,7 @@ function fitPlaceMarkers() {
 }
 
 function removePlace(id) {
-  if (places.length <= 2) return showToast('출발지와 도착지는 필수입니다.');
+  if (places.length <= 2) return showToast('숙소와 도착지는 필수입니다.');
   removePlaceMarker(id);
   places = places.filter(p => p.id !== id);
   ensureEditableMidSlot();
@@ -1323,7 +1323,7 @@ async function optimizeRoute(skipAirportPrompt = false) {
   }
 
   if (vals.some(v => !v)) return showToast('모든 장소를 입력해주세요.');
-  if (vals.length < 2) return showToast('출발지와 도착지를 입력해주세요.');
+  if (vals.length < 2) return showToast('숙소와 도착지를 입력해주세요.');
 
   const routeSignature = `${currentMode}|${vals.join('|')}`;
   if (routeSignature === lastRouteSignature && polylines.length) {
@@ -1576,7 +1576,7 @@ function renderResult(ordered, segments, view = {}) {
         ${i < ordered.length - 1 ? `<div class="step-line${currentMode !== 'car' ? ' dashed' : ''}"></div>` : ''}
       </div>
       <div class="step-card">
-        <div class="step-name">${escapeHTML(p.originalName || '')}${isEnd && roundTrip ? ' <span class="return-tag">복귀</span>' : ''}</div>
+        <div class="step-name">${escapeHTML(p.originalName || '')}${isEnd && (roundTrip || p.returnToHotel) ? ' <span class="return-tag">숙소 복귀</span>' : ''}</div>
         <div class="step-sub">${escapeHTML(p.addr || '')}</div>
         ${stepTimeHtml(i, ordered, timeline)}
       </div>
@@ -1585,10 +1585,10 @@ function renderResult(ordered, segments, view = {}) {
     const dayBreak = timeline.dayBreaks.get(i);
     if (dayBreak) {
       html += `<div class="day-break" style="--day-color:${dayColor(dayBreak.next)}">
-        <span>${dayBreak.next}일차 끝 · ${roundTrip ? `숙소 복귀 ${formatClock(dayBreak.endAt)}` : '여기서 하루 묵어요'}</span>
-        <button type="button" onclick="showDay(${dayBreak.next + 1})">${dayBreak.next + 1}일차 ${formatClock(dayBreak.nextStart)} ${roundTrip ? '숙소에서' : '여기서'} 출발</button>
+        <span>${dayBreak.next}일차 끝 · 숙소 복귀 ${formatClock(dayBreak.endAt)}</span>
+        <button type="button" onclick="showDay(${dayBreak.next + 1})">${dayBreak.next + 1}일차 ${formatClock(dayBreak.nextStart)} 숙소에서 출발</button>
       </div>`;
-      if (roundTrip) return; // 왕복이면 다음 장소로 바로 가지 않고 숙소로 돌아간다
+      return; // 날이 바뀌면 다음 장소로 바로 가지 않고 숙소로 돌아갔다가 다음 날 숙소에서 출발한다
     }
 
     if (i < segments.length) {
@@ -1999,7 +1999,7 @@ function buildDayExportRows(day, dayNumber) {
   return list.map((place, idx) => {
     const segment = segs[idx];
     const last = idx === list.length - 1;
-    const label = idx === 0 ? '출발' : last ? (day.endStay ? '숙박' : '도착') : idx;
+    const label = idx === 0 ? '숙소 출발' : last ? (day.endStay ? '숙박' : place.returnToHotel ? '숙소 복귀' : '도착') : idx;
     const row = {
       도착: idx === 0 ? '' : plain(formatClock(timeline.arrive[idx])),
       출발: last && !day.endStay ? '' : plain(formatClock(timeline.depart[idx])),
@@ -2786,7 +2786,7 @@ function applySharedRouteFromUrl() {
   }
 }
 
-// 8) 현재 위치를 출발지로
+// 8) 현재 위치를 숙소(출발지)로
 function useCurrentLocationAsStart(button) {
   if (!navigator.geolocation) return showToast('이 브라우저는 위치 기능을 지원하지 않아요.');
   button?.classList.add('busy');
@@ -2800,11 +2800,11 @@ function useCurrentLocationAsStart(button) {
         place: { value: '현재 위치', title: '현재 위치', lat, lng, address: '' }
       };
       renderStartPlaceList();
-      showToast('현재 위치를 출발지로 정했어요.');
+      showToast('현재 위치를 숙소로 정했어요.');
     },
     () => {
       button?.classList.remove('busy');
-      showToast('위치 권한을 허용하면 현재 위치를 출발지로 쓸 수 있어요.');
+      showToast('위치 권한을 허용하면 현재 위치를 숙소로 쓸 수 있어요.');
     },
     { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
   );
@@ -3423,7 +3423,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ─── 여러 날 나누기 ─────────────────────────────────────────
 // 최적화된 방문 순서를 그대로 두고, 날짜별로 "이동 시간 + 머무는 시간"이 고르게 되도록 끊는다.
-// 왕복이면 매일 숙소(출발지)에서 나가서 숙소로 돌아오고, 편도면 전날 마지막 장소에서 다음 날을 시작한다.
+// 출발지는 숙소: 매일 숙소에서 출발하고, 마지막 날이 아니면 숙소로 돌아온다. 마지막 날은 도착지(왕복이면 숙소)에서 끝난다.
 const DAY_COLORS = ['#2563EB', '#E11D48', '#059669', '#D97706', '#7C3AED', '#0891B2', '#DB2777'];
 let tripDays = Number(loadSetting('hue_trip_days', 1)) || 1;
 
@@ -3495,55 +3495,36 @@ async function rebuildDayPlan() {
   const stay = i => (i <= 0 || i >= n - 1 ? 0 : getStayMinutes(P[i]));
   let plan;
 
-  if (!roundTrip) {
-    // 경유지 1..n-2 중에서 "그날 묵을 곳"을 고른다. 항목 = 출발지 다음부터 도착지까지의 장소(1..n-1)
-    // 장소 x에 도착하는 데 드는 시간 = S[x-1] + x에서 머무는 시간
-    const itemCost = x => (S[x - 1]?.duration || 0) + stay(x);
-    const groups = partitionEvenly(n - 1, days, (a, b) => {
-      let total = 0;
-      for (let x = a + 1; x <= b + 1; x++) total += itemCost(x);
-      return total;
-    });
-    plan = groups.map(([a, b], k) => {
-      const from = k === 0 ? 0 : a; // 전날 마지막 장소(a)에서 출발
-      const to = b + 1;
-      const idx = [];
-      for (let g = from; g <= to; g++) idx.push(g);
-      return {
-        places: idx.map(g => P[g]),
-        segments: S.slice(from, to),
-        globalIdx: idx,
-        endStay: to !== n - 1
-      };
-    });
-  } else {
-    // 왕복: 경유지(1..n-2)를 날짜별 묶음으로. 매일 숙소 → 묶음 → 숙소
-    const hotel = P[0];
-    const back = P[n - 1];
-    const outMin = i => (i === 1 ? S[0].duration : estimateLegMinutes(hotel, P[i], mode));
-    const inMin = j => (j === n - 2 ? S[n - 2].duration : estimateLegMinutes(P[j], back, mode));
-    const groups = partitionEvenly(n - 2, days, (a, b) => {
-      const i = a + 1, j = b + 1;
-      let total = outMin(i) + inMin(j);
-      for (let x = i; x <= j; x++) total += stay(x) + (x < j ? S[x].duration : 0);
-      return total;
-    });
-    plan = await Promise.all(groups.map(async ([a, b], k) => {
-      const i = a + 1, j = b + 1;
-      const [outLeg, inLeg] = await Promise.all([
-        i === 1 ? S[0] : getSegment(hotel, P[i], mode, { silent: true }),
-        j === n - 2 ? S[n - 2] : getSegment(P[j], back, mode, { silent: true })
-      ]);
-      const mid = [];
-      for (let x = i; x <= j; x++) mid.push(x);
-      return {
-        places: [hotel, ...mid.map(x => P[x]), back],
-        segments: [outLeg, ...S.slice(i, j), inLeg],
-        globalIdx: [k === 0 ? 0 : null, ...mid, k === groups.length - 1 ? n - 1 : null],
-        endStay: false
-      };
-    }));
-  }
+  // 출발지 = 숙소. 경유지(1..n-2)를 날짜별 묶음으로 나누고, 매일 숙소에서 출발한다.
+  // 마지막 날이 아닌 날은 숙소로 돌아오고, 마지막 날은 도착지(왕복이면 숙소)에서 끝난다.
+  const hotel = P[0];
+  const lastStop = P[n - 1];
+  const hotelBack = roundTrip ? lastStop : { ...hotel, type: 'end', returnToHotel: true };
+  const outMin = i => (i === 1 ? S[0].duration : estimateLegMinutes(hotel, P[i], mode));
+  const inMin = j => (j === n - 2 ? S[n - 2].duration : estimateLegMinutes(P[j], hotelBack, mode));
+  const groups = partitionEvenly(n - 2, days, (a, b) => {
+    const i = a + 1, j = b + 1;
+    let total = outMin(i) + inMin(j);
+    for (let x = i; x <= j; x++) total += stay(x) + (x < j ? S[x].duration : 0);
+    return total;
+  });
+  plan = await Promise.all(groups.map(async ([a, b], k) => {
+    const i = a + 1, j = b + 1;
+    const isLast = k === groups.length - 1;
+    const end = isLast ? lastStop : hotelBack;
+    const [outLeg, inLeg] = await Promise.all([
+      i === 1 ? S[0] : getSegment(hotel, P[i], mode, { silent: true }),
+      j === n - 2 ? S[n - 2] : getSegment(P[j], end, mode, { silent: true })
+    ]);
+    const mid = [];
+    for (let x = i; x <= j; x++) mid.push(x);
+    return {
+      places: [hotel, ...mid.map(x => P[x]), end],
+      segments: [outLeg, ...S.slice(i, j), inLeg],
+      globalIdx: [k === 0 ? 0 : null, ...mid, isLast ? n - 1 : null],
+      endStay: false
+    };
+  }));
 
   if (token !== dayPlanToken || P !== routeOrderedPlaces) return; // 계산 중 경로가 바뀌었다
   dayPlan = { days: plan };
@@ -3564,13 +3545,13 @@ function planTimeline() {
     const lastLocal = day.places.length - 1;
     day.globalIdx.forEach((g, local) => {
       if (g === null || g === undefined) return;
-      if (local === 0 && k > 0) return; // 전날 마지막 장소 — 시간은 전날 것으로 둔다
+      if (local === 0 && k > 0) return; // 둘째 날부터의 숙소 출발 — 숙소 시간은 첫날 것으로 둔다
       arrive[g] = t.arrive[local];
       depart[g] = t.depart[local];
       if (local === lastLocal && day.endStay) endOfDay.add(g);
     });
     if (k < dayPlan.days.length - 1) {
-      const lastWaypoint = roundTrip ? day.globalIdx[lastLocal - 1] : day.globalIdx[lastLocal];
+      const lastWaypoint = day.globalIdx[lastLocal - 1]; // 그날 마지막 경유지 (다음 칸은 숙소 복귀)
       dayBreaks.set(lastWaypoint, { next: k + 1, endAt: t.endAt, nextStart: t.startAt });
     }
   });
